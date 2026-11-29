@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-29T01:11:40.067Z",
+  "majLe": "2026-11-29T20:23:23.411Z",
   "poules": [
     {
       "id": "191755",
@@ -153,6 +153,19 @@
         },
         {
           "place": 3,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 20,
+          "joues": 9,
+          "gagnes": 5,
+          "nuls": 1,
+          "perdus": 3,
+          "butsPour": 268,
+          "butsContre": 248,
+          "difference": 20
+        },
+        {
+          "place": 4,
           "equipe": "SABLES ETUDIANT CLUB-OLONNE HB 1",
           "club": false,
           "points": 19,
@@ -165,20 +178,46 @@
           "difference": -2
         },
         {
-          "place": 4,
-          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
-          "club": true,
-          "points": 18,
-          "joues": 8,
+          "place": 5,
+          "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
+          "club": false,
+          "points": 19,
+          "joues": 9,
           "gagnes": 5,
           "nuls": 0,
-          "perdus": 3,
-          "butsPour": 239,
-          "butsContre": 219,
-          "difference": 20
+          "perdus": 4,
+          "butsPour": 257,
+          "butsContre": 252,
+          "difference": 5
         },
         {
-          "place": 5,
+          "place": 6,
+          "equipe": "CH D'AIZENAY 1",
+          "club": false,
+          "points": 18,
+          "joues": 9,
+          "gagnes": 4,
+          "nuls": 1,
+          "perdus": 4,
+          "butsPour": 249,
+          "butsContre": 264,
+          "difference": -15
+        },
+        {
+          "place": 7,
+          "equipe": "POUZAUGES VHB 3",
+          "club": false,
+          "points": 17,
+          "joues": 9,
+          "gagnes": 4,
+          "nuls": 0,
+          "perdus": 5,
+          "butsPour": 288,
+          "butsContre": 274,
+          "difference": 14
+        },
+        {
+          "place": 8,
           "equipe": "SL CHAVAGNES EN PAILLERS 2",
           "club": false,
           "points": 17,
@@ -191,46 +230,20 @@
           "difference": -10
         },
         {
-          "place": 6,
-          "equipe": "CH D'AIZENAY 1",
-          "club": false,
-          "points": 16,
-          "joues": 8,
-          "gagnes": 4,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 220,
-          "butsContre": 235,
-          "difference": -15
-        },
-        {
-          "place": 7,
-          "equipe": "POUZAUGES VHB 3",
-          "club": false,
-          "points": 16,
-          "joues": 8,
-          "gagnes": 4,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 259,
-          "butsContre": 243,
-          "difference": 16
-        },
-        {
-          "place": 8,
-          "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
-          "club": false,
-          "points": 16,
-          "joues": 8,
-          "gagnes": 4,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 226,
-          "butsContre": 223,
-          "difference": 3
-        },
-        {
           "place": 9,
+          "equipe": "SL AUBIGNY MOUTIERS VHB 3",
+          "club": false,
+          "points": 15,
+          "joues": 9,
+          "gagnes": 3,
+          "nuls": 0,
+          "perdus": 6,
+          "butsPour": 270,
+          "butsContre": 288,
+          "difference": -18
+        },
+        {
+          "place": 10,
           "equipe": "HBC BENET 1",
           "club": false,
           "points": 15,
@@ -243,30 +256,17 @@
           "difference": -13
         },
         {
-          "place": 10,
+          "place": 11,
           "equipe": "MONTAIGU VHB 1",
           "club": false,
-          "points": 14,
-          "joues": 8,
+          "points": 15,
+          "joues": 9,
           "gagnes": 2,
           "nuls": 2,
-          "perdus": 4,
-          "butsPour": 220,
-          "butsContre": 225,
-          "difference": -5
-        },
-        {
-          "place": 11,
-          "equipe": "SL AUBIGNY MOUTIERS VHB 3",
-          "club": false,
-          "points": 12,
-          "joues": 8,
-          "gagnes": 2,
-          "nuls": 0,
-          "perdus": 6,
-          "butsPour": 236,
-          "butsContre": 260,
-          "difference": -24
+          "perdus": 5,
+          "butsPour": 248,
+          "butsContre": 259,
+          "difference": -11
         },
         {
           "place": 12,
@@ -450,14 +450,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 29,
+            "scoreMT": 15
           },
           "exterieur": {
             "nom": "CH D'AIZENAY 1",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 29,
+            "scoreMT": 16
           }
         },
         {
