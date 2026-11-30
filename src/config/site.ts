@@ -27,7 +27,7 @@ interface ReglagesSite {
 
 export const site: ReglagesSite = {
   nom: 'ASBD Vendée Handball',
-  nomCourt: 'ASBD Handball',
+  nomCourt: 'ASBD Vendée Handball',
   description:
     "Club de handball de La Bruffière, en Vendée : équipes, matchs, licences et contact.",
   adresse: {

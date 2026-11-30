@@ -23,7 +23,7 @@ const estActif = (href?: string) => href !== undefined && href === cheminActuel;
     <a class="entete__logo" href="/" aria-label={`${site.nom}, accueil`}>
       <Image src={logo} alt="" width={56} height={56} densities={[1, 2]} loading="eager" class="entete__image" />
       <span class="entete__nom" aria-hidden="true">
-        <span class="entete__sigle">ASBD Handball</span>
+        <span class="entete__sigle">ASBD Vendée Handball</span>
         <span class="entete__ville">La Bruffière</span>
       </span>
     </a>
@@ -159,6 +159,22 @@ const estActif = (href?: string) => href !== undefined && href === cheminActuel;
     font-family: var(--police-titre);
     font-size: 1.625rem;
     font-weight: var(--graisse-titre);
+  }
+
+  /* Petits écrans : le nom complet et le bouton Menu tiennent sur une ligne. */
+  @media (max-width: 30rem) {
+    .entete__logo {
+      gap: var(--espace-2);
+    }
+
+    .entete__image {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .entete__sigle {
+      font-size: clamp(1.125rem, 5.4vw, 1.625rem);
+    }
   }
 
   .entete__ville {

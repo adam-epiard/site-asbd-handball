@@ -119,7 +119,7 @@ La deuxième, c'est la bonne : les seniors garçons disputent leur deuxième fin
 
 ### 2007
 
-L'ASBD Handball La Bruffière lance la première édition de son Tournoi sur gazon.
+L'ASBD Vendée Handball lance la première édition de son Tournoi sur gazon.
 
 </div>
 
