@@ -14,6 +14,7 @@ RedirectMatch 301 ^/licences-2025-26/?$ /licences/
 RedirectMatch 301 ^/u10-mixte/?$ /entrainement/
 RedirectMatch 301 ^/equipe-masculine/u19-m/?$ /equipe-masculine/
 RedirectMatch 301 ^/(elementor-889|inscription)/?$ /
+RedirectMatch 301 ^/mention-legal/?$ /mentions-legales/
 
 # Forcer HTTPS : à activer seulement quand le certificat est vérifié
 # sur le domaine et sur www (voir Risques dans le dossier de cadrage).

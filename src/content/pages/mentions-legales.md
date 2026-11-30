@@ -5,7 +5,9 @@ description: Mentions légales du site de l'ASBD Vendée Handball, club de handb
 
 ## Éditeur
 
-Le site labruffierehandball.com, ainsi que ses pages Facebook et Instagram, sont la propriété de l'Association sportive de La Bruffière Défontaine (ASBD) Vendée Handball.
+Le site labruffierehandball.com, ainsi que ses pages Facebook et Instagram, sont la propriété de l'Association sportive de La Bruffière Défontaine (ASBD) Vendée Handball, association loi 1901 enregistrée au Répertoire national des associations sous le numéro W852002775.
+
+Objet : organisation et coordination des activités de handball auprès des jeunes et des adultes (entraînements, compétitions, réunions et activités connexes).
 
 1 rue des Salles
 85530 La Bruffière
