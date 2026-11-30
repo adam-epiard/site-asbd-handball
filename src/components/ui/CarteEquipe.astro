@@ -34,6 +34,13 @@ const styleCadrage = (() => {
   };
   return `--zoom: ${c.zoom}; --tx: ${decalage(c.x, visibleX).toFixed(2)}%; --ty: ${decalage(c.y, visibleY).toFixed(2)}%`;
 })();
+
+// La photo zoomée est affichée plus grande que la carte : on demande au navigateur
+// une image d'autant plus large, sinon elle paraît floue (jamais plus que l'original).
+const zoom = photo?.cadrage?.zoom ?? 1;
+const largeurMax = photo?.src.width ?? 1600;
+const largeurs = [...new Set([480, 800, 1200, 1600].map((l) => Math.min(l, largeurMax)))];
+const tailles = `(min-width: 60rem) ${Math.ceil(24 * zoom)}rem, (min-width: 40rem) ${Math.ceil(50 * zoom)}vw, ${Math.ceil(90 * zoom)}vw`;
 ---
 
 <a class={`carte-equipe carte-equipe--${categorie}`} href={lienEquipe(equipe)}>
@@ -44,8 +51,8 @@ const styleCadrage = (() => {
           class="carte-equipe__photo"
           src={photo.src}
           alt=""
-          widths={[400, 800]}
-          sizes="(min-width: 60rem) 24rem, (min-width: 40rem) 50vw, 90vw"
+          widths={largeurs}
+          sizes={tailles}
         />
       ) : (
         <span class="carte-equipe__photo carte-equipe__photo--vide" aria-hidden="true">
