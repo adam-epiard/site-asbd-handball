@@ -21,7 +21,7 @@ interface ReglagesSite {
   emailLicences: string;
   reseaux: { instagram: string; facebook: string };
   noindex: boolean;
-  /** Vidéo du bandeau d'accueil ; absente = bandeau sur fond blanc. */
+  /** Vidéo de fond de l'accueil ; absente = fond noir. */
   videoAccueil?: VideoBandeau;
 }
 

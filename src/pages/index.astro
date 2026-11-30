@@ -1,22 +1,59 @@
 ---
 /**
- * Accueil : vidéo du club, matchs de la semaine (données FFHB), équipes, appel à rejoindre le club.
- * Les partenaires défilent dans le bandeau commun, au-dessus du pied de page.
+ * Accueil, esprit « jour de match » :
+ *   1. La vidéo du club, et une carte qui fait défiler le prochain match de chaque équipe (seniors d'abord).
+ *   2. Le bandeau « À venir au club » (src/content/evenements.json).
+ *   3. Le dernier score.
+ *   4. Les équipes en cartes inclinées (cadrage des photos : champ photo.cadrage des fiches d'équipe).
+ *   5. Les matchs de la semaine, l'appel à rejoindre le club, puis le bandeau des partenaires.
+ * Sans JavaScript ou avec « réduire les animations », tout reste lisible et immobile.
+ * La petite barre de logos collée en bas de l'écran est retirée ici : la page bouge déjà en haut.
  */
+import { getCollection } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Bandeau from '../components/ui/Bandeau.astro';
-import Bouton from '../components/ui/Bouton.astro';
-import TitreSection from '../components/ui/TitreSection.astro';
-import TraitsTerrain from '../components/ui/TraitsTerrain.astro';
 import MatchsSemaine from '../components/matchs/MatchsSemaine.astro';
-import GrilleEquipes from '../components/GrilleEquipes.astro';
-import { getEquipes } from '../lib/equipes';
+import TraitsTerrain from '../components/ui/TraitsTerrain.astro';
+import { getEquipes, infoEquipe, libelleCategorie, lienEquipe, type Equipe } from '../lib/equipes';
+import { libelleDateEvenement, prochainsEvenements } from '../lib/evenements';
+import {
+  dernierResultat,
+  jourParis,
+  libelleHeure,
+  libelleJourMatch,
+  matchsAVenir,
+  nomEquipe,
+  texteLisible,
+  tousLesMatchs,
+  type Match,
+} from '../lib/matchs';
 import { site } from '../config/site';
-import { getImage } from 'astro:assets';
 import logoClub from '../assets/logo-asbd.png';
 
 const equipes = await getEquipes();
+const matchs = await tousLesMatchs();
+const maintenant = new Date();
 const video = site.videoAccueil;
+
+const dernier = dernierResultat(matchs);
+
+// Bandeau « À venir au club » : un événement disparaît le lendemain de sa date.
+const evenements = prochainsEvenements(
+  (await getCollection('evenements')).map((e) => e.data),
+  jourParis(maintenant),
+);
+
+// Carte « prochains matchs » : le prochain match de chaque équipe, les seniors d'abord.
+const estSenior = (m: Match) => m.equipe.id.startsWith('seniors');
+const dejaVues = new Set<string>();
+const unParEquipe = matchsAVenir(matchs, maintenant).filter((m) => !dejaVues.has(m.equipe.id) && dejaVues.add(m.equipe.id));
+const diapos = [...unParEquipe.filter(estSenior), ...unParEquipe.filter((m) => !estSenior(m))];
+
+// Cadrage de la photo sur la carte d'équipe (voir photo.cadrage dans les fiches).
+const styleCadrage = (equipe: Equipe) => {
+  const c = equipe.data.photo?.cadrage;
+  return c ? `--zoom: ${c.zoom}; --cx: ${c.x}%; --cy: ${c.y}%` : undefined;
+};
 
 const logoFiche = await getImage({ src: logoClub, width: 512, height: 512, format: 'png' });
 // Fiche du club lue par les moteurs de recherche (nom, adresse, réseaux).
@@ -39,78 +76,796 @@ const ficheClub = {
 };
 ---
 
-<BaseLayout titre="Club de handball de La Bruffière">
+<BaseLayout titre="Club de handball de La Bruffière" barrePartenaires={false}>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ficheClub)} />
-  <Bandeau
-    titre="Le club de handball de La Bruffière"
-    intro="Des équipes filles et garçons, du baby hand aux seniors."
-    video={video}
-    anime
-  >
-    <Fragment slot="actions">
-      <Bouton href="#equipes">Trouver mon équipe</Bouton>
-      <Bouton href="/matchs/" variante={video ? 'contour-inverse' : 'secondaire'}>Voir les matchs</Bouton>
-    </Fragment>
-  </Bandeau>
+  <!-- 1. Ouverture : la vidéo du club et la carte des prochains matchs -->
+  <section class="affiche" aria-labelledby="titre-affiche">
+    {
+      video && (
+        <video class="affiche__photo" muted loop playsinline preload="none" poster={video.poster} data-src={video.src} data-src-petit={video.srcPetit ?? video.src} data-video />
+      )
+    }
+    <div class="affiche__voile" aria-hidden="true"></div>
 
-  <MatchsSemaine lien={{ href: '/matchs/', label: 'Tous les matchs' }} />
-
-  <section class="section conteneur" aria-labelledby="equipes">
-    <TitreSection
-      id="equipes"
-      titre="Nos équipes"
-      intro="Du baby hand dès 3 ans jusqu'aux seniors."
-      lien={{ href: '/entrainement/', label: "Horaires d'entraînement" }}
-    />
-    <GrilleEquipes equipes={equipes} />
-  </section>
-
-  <section class="rejoindre" aria-labelledby="rejoindre">
-    <div class="conteneur rejoindre__grille">
-      <div>
-        <h2 id="rejoindre">Envie de jouer avec nous ?</h2>
-        <p>
-          Débutant ou confirmé, venez découvrir le handball lors d'un entraînement de votre catégorie, puis prenez votre licence en
-          ligne.
-        </p>
-        <div class="rejoindre__actions">
-          <Bouton href="/licences/" variante="inverse">Prendre une licence</Bouton>
-          <Bouton href="/entrainement/" variante="contour-inverse">Voir les horaires</Bouton>
+    <div class="conteneur affiche__contenu">
+      <div class="affiche__texte">
+        <h1 id="titre-affiche" class="affiche__titre">Le club de handball de La Bruffière</h1>
+        <p class="affiche__intro">Des équipes filles et garçons, du baby hand aux seniors.</p>
+        <div class="affiche__actions">
+          <a class="bouton-sport" href="#equipes">Trouver mon équipe</a>
+          <a class="bouton-sport bouton-sport--contour" href="/matchs/">Tous les matchs</a>
         </div>
       </div>
-      <div class="rejoindre__terrain" aria-hidden="true">
-        <TraitsTerrain couleur="blanc" />
+
+      {
+        diapos.length > 0 && (
+          <section class="prochains" aria-roledescription="carrousel" aria-label="Prochains matchs" data-carrousel>
+            <div class="prochains__entete">
+              <h2 class="prochains__titre">Prochains matchs</h2>
+              {diapos.length > 1 && (
+                <div class="prochains__commandes" data-commandes hidden>
+                  <button type="button" class="prochains__bouton" data-precedent aria-label="Match précédent">‹</button>
+                  <button type="button" class="prochains__bouton" data-pause-carrousel aria-label="Arrêter le défilement">❚❚</button>
+                  <button type="button" class="prochains__bouton" data-suivant aria-label="Match suivant">›</button>
+                </div>
+              )}
+            </div>
+            <div class="prochains__diapos" data-diapos>
+              {diapos.map((m, i) => (
+                <article
+                  class:list={['diapo', { 'diapo--active': i === 0 }]}
+                  aria-roledescription="diapositive"
+                  aria-label={`${i + 1} sur ${diapos.length}`}
+                  data-diapo
+                >
+                  <p class="diapo__equipe">
+                    {m.equipe.nom}
+                    {m.competition && <span class="diapo__competition"> · {texteLisible(m.competition)}</span>}
+                  </p>
+                  <p class="diapo__duel">
+                    <span class:list={{ diapo__club: m.domicile.club }}>{nomEquipe(m.domicile)}</span>
+                    <span class="diapo__contre">contre</span>
+                    <span class:list={{ diapo__club: m.exterieur.club }}>{nomEquipe(m.exterieur)}</span>
+                  </p>
+                  <p class="diapo__quand">
+                    <strong>{libelleJourMatch(m.jour)}</strong>
+                    {m.date && !m.horaireInconnu && <span> à {libelleHeure(m.date)}</span>}
+                    <span class="diapo__lieu">{m.aDomicile ? 'À la salle de La Bruffière' : "À l'extérieur"}</span>
+                  </p>
+                </article>
+              ))}
+            </div>
+            {diapos.length > 1 && (
+              <ol class="prochains__points" aria-hidden="true">
+                {diapos.map((_, i) => <li class:list={['point', { 'point--actif': i === 0 }]} data-point />)}
+              </ol>
+            )}
+          </section>
+        )
+      }
+    </div>
+
+    {
+      video && (
+        <button class="affiche__pause-video" type="button" aria-pressed="false" hidden data-pause-video>
+          Mettre la vidéo en pause
+        </button>
+      )
+    }
+  </section>
+
+  <!-- 2. Le bandeau fixe des prochains événements du club -->
+  {
+    evenements.length > 0 && (
+      <div class="defilant-zone">
+        <section class="defilant" aria-labelledby="titre-evenements">
+          <div class="defilant__piste">
+            <h2 id="titre-evenements" class="defilant__entete">À venir au club</h2>
+            <ul class="defilant__liste">
+              {evenements.map((e) => (
+                <li class="defilant__evenement">
+                  <span class="defilant__date">{libelleDateEvenement(e.date)}</span>
+                  <span class="defilant__titre">{e.titre}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
       </div>
+    )
+  }
+
+  <!-- 3. Dernier score -->
+  {
+    dernier && (
+      <section class="score" aria-labelledby="titre-score">
+        <div class="conteneur score__grille">
+          <div class="tableau">
+            <h2 id="titre-score" class="tableau__titre">
+              Dernier score · {dernier.equipe.nom}
+            </h2>
+            <div class="tableau__ligne">
+              <span class="tableau__equipe">{nomEquipe(dernier.domicile)}</span>
+              <span class="tableau__chiffres">
+                <span class="chiffre">{dernier.domicile.score}</span>
+                <span class="tableau__separateur" aria-hidden="true">:</span>
+                <span class="chiffre">{dernier.exterieur.score}</span>
+              </span>
+              <span class="tableau__equipe tableau__equipe--droite">{nomEquipe(dernier.exterieur)}</span>
+            </div>
+            <p class="tableau__pied">{libelleJourMatch(dernier.jour)}</p>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 5. Les équipes -->
+  <section class="equipes" aria-labelledby="equipes">
+    <div class="conteneur">
+      <h2 id="equipes" class="equipes__titre">Nos équipes</h2>
+      <ul class="equipes__grille">
+        {
+          equipes.map((equipe) => (
+            <li class={`carte carte--${equipe.data.categorie}`}>
+              <a class="carte__lien" href={lienEquipe(equipe)}>
+                <span class="carte__cadre" style={styleCadrage(equipe)}>
+                  {equipe.data.photo ? (
+                    <Image class="carte__photo" src={equipe.data.photo.src} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 24rem, 90vw" />
+                  ) : (
+                    <span class="carte__photo carte__photo--vide" aria-hidden="true">
+                      <TraitsTerrain couleur="rouge" />
+                    </span>
+                  )}
+                </span>
+                <span class="carte__nom">{equipe.data.nom}</span>
+                <span class="carte__info">{infoEquipe(equipe) ?? libelleCategorie(equipe)}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
+  <MatchsSemaine lien={{ href: '/matchs/', label: 'Tous les matchs' }} />
+
+  <!-- 6. Rejoindre le club -->
+  <section class="rejoindre" aria-labelledby="titre-rejoindre">
+    <div class="conteneur rejoindre__contenu">
+      <h2 id="titre-rejoindre" class="rejoindre__titre">Rejoignez l'équipe</h2>
+      <p class="rejoindre__texte">Filles et garçons, dès 3 ans. La licence se prend en ligne.</p>
+      <div class="rejoindre__actions">
+        <a class="bouton-sport bouton-sport--blanc" href="/licences/">Prendre une licence</a>
+        <a class="bouton-sport bouton-sport--contour" href="/entrainement/">Voir les horaires</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
 
+<script>
+  const reduit = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Vidéo de fond : lancée seulement si le visiteur accepte les animations, avec un bouton pause.
+  const video = document.querySelector<HTMLVideoElement>('[data-video]');
+  const pauseVideo = document.querySelector<HTMLButtonElement>('[data-pause-video]');
+  // Économie de données activée sur le téléphone : l'image fixe suffit.
+  const economieDonnees = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+  if (video && pauseVideo && !reduit && !economieDonnees) {
+    video.src = (window.innerWidth < 640 ? video.dataset.srcPetit : video.dataset.src) ?? '';
+    void video
+      .play()
+      .then(() => (pauseVideo.hidden = false))
+      .catch(() => {});
+    pauseVideo.addEventListener('click', () => {
+      const enPause = video.paused;
+      if (enPause) void video.play();
+      else video.pause();
+      pauseVideo.setAttribute('aria-pressed', String(!enPause));
+      pauseVideo.textContent = enPause ? 'Mettre la vidéo en pause' : 'Relancer la vidéo';
+    });
+  }
+
+  // Carrousel des prochains matchs : un match toutes les 6 s, arrêt au survol, au focus ou au bouton.
+  const carrousel = document.querySelector<HTMLElement>('[data-carrousel]');
+  if (carrousel) {
+    const diapos = [...carrousel.querySelectorAll<HTMLElement>('[data-diapo]')];
+    const points = [...carrousel.querySelectorAll<HTMLElement>('[data-point]')];
+    const commandes = carrousel.querySelector<HTMLElement>('[data-commandes]');
+    const boutonPause = carrousel.querySelector<HTMLButtonElement>('[data-pause-carrousel]');
+    let actif = 0;
+    let arrete = reduit;
+    let survol = false;
+
+    const montrer = (i: number) => {
+      actif = (i + diapos.length) % diapos.length;
+      diapos.forEach((d, n) => d.classList.toggle('diapo--active', n === actif));
+      points.forEach((p, n) => p.classList.toggle('point--actif', n === actif));
+    };
+
+    if (diapos.length > 1 && commandes && boutonPause) {
+      commandes.hidden = false;
+      const majBoutonPause = () => {
+        boutonPause.textContent = arrete ? '▶' : '❚❚';
+        boutonPause.setAttribute('aria-label', arrete ? 'Relancer le défilement' : 'Arrêter le défilement');
+      };
+      majBoutonPause();
+      carrousel.querySelector('[data-precedent]')?.addEventListener('click', () => montrer(actif - 1));
+      carrousel.querySelector('[data-suivant]')?.addEventListener('click', () => montrer(actif + 1));
+      boutonPause.addEventListener('click', () => {
+        arrete = !arrete;
+        majBoutonPause();
+      });
+      carrousel.addEventListener('mouseenter', () => (survol = true));
+      carrousel.addEventListener('mouseleave', () => (survol = false));
+      carrousel.addEventListener('focusin', () => (survol = true));
+      carrousel.addEventListener('focusout', () => (survol = false));
+      setInterval(() => {
+        if (!arrete && !survol && !document.hidden) montrer(actif + 1);
+      }, 6000);
+    }
+  }
+</script>
+
 <style>
-  .rejoindre {
+  /* ---------- 1. Affiche ---------- */
+  .affiche {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    min-height: min(92vh, 52rem);
     overflow: hidden;
-    background: var(--rouge);
+    background: var(--noir);
     color: var(--blanc);
+    /* Coupe en biais en bas, comme une affiche de match. */
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
   }
 
-  .rejoindre__grille {
-    display: grid;
-    gap: var(--espace-5);
-    align-items: end;
-    padding-top: var(--espace-section);
+  .affiche__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
-  @media (min-width: 60rem) {
-    .rejoindre__grille {
-      grid-template-columns: 3fr 2fr;
+  .affiche__voile {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(100deg, rgb(0 0 0 / 0.92) 0%, rgb(0 0 0 / 0.75) 45%, rgb(0 0 0 / 0.15) 75%),
+      linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 40%);
+  }
+
+  /* Bande rouge inclinée qui traverse l'affiche. */
+  .affiche::after {
+    content: '';
+    position: absolute;
+    right: -10%;
+    bottom: 18%;
+    width: 60%;
+    height: 1.25rem;
+    background: var(--rouge);
+    transform: rotate(-8deg);
+  }
+
+  @media (max-width: 47.99rem) {
+    .affiche::after {
+      display: none;
     }
   }
 
-  .rejoindre h2 {
+  .affiche__contenu {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: var(--espace-6);
+    align-items: end;
+    width: 100%;
+    padding-top: var(--espace-8);
+    padding-bottom: clamp(5rem, 14vh, 9rem);
+  }
+
+  @media (min-width: 64rem) {
+    .affiche__contenu {
+      grid-template-columns: 1.2fr 1fr;
+    }
+  }
+
+  .affiche__titre {
+    max-width: 12ch;
+    margin: 0;
+    color: var(--blanc);
+    font-size: clamp(3rem, 1.25rem + 6vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.88;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
+  }
+
+  .affiche__intro {
+    margin: var(--espace-4) 0 0;
+    font-size: var(--taille-lg);
+    color: #e6e6e6;
+  }
+
+  .affiche__pause-video {
+    position: absolute;
+    z-index: 2;
+    right: var(--gouttiere);
+    top: var(--espace-5);
+    min-height: var(--cible-tactile);
+    padding: 0 var(--espace-4);
+    border: 1px solid rgb(255 255 255 / 0.6);
+    border-radius: var(--rayon-bouton);
+    background: rgb(0 0 0 / 0.4);
+    color: var(--blanc);
+    font: inherit;
+    font-size: var(--taille-sm);
+    cursor: pointer;
+  }
+
+  /* Carte des prochains matchs, posée sur la vidéo. */
+  .prochains {
+    padding: var(--espace-5);
+    background: rgb(0 0 0 / 0.72);
+    backdrop-filter: blur(6px);
+    border-top: 4px solid var(--rouge);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.25rem), calc(100% - 1.25rem) 100%, 0 100%);
+  }
+
+  .prochains__entete {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-3);
+    margin-bottom: var(--espace-4);
+  }
+
+  .prochains__titre {
+    margin: 0;
+    color: var(--blanc);
+    font-size: var(--taille-h3);
+    text-transform: uppercase;
+  }
+
+  .prochains__commandes {
+    display: flex;
+    gap: var(--espace-1);
+  }
+
+  .prochains__commandes[hidden] {
+    display: none;
+  }
+
+  .prochains__bouton {
+    display: grid;
+    place-items: center;
+    width: var(--cible-tactile);
+    height: var(--cible-tactile);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    background: transparent;
+    color: var(--blanc);
+    font: inherit;
+    font-size: 1.25rem;
+    cursor: pointer;
+  }
+
+  .prochains__bouton:hover {
+    background: var(--rouge);
+    border-color: var(--rouge);
+  }
+
+  .prochains__bouton:focus-visible {
+    outline: 3px solid var(--blanc);
+    outline-offset: 2px;
+  }
+
+  .diapo {
+    display: none;
+  }
+
+  .diapo--active {
+    display: block;
+  }
+
+  .diapo__equipe {
+    margin: 0 0 var(--espace-2);
+    font-weight: var(--graisse-gras);
     color: var(--blanc);
   }
 
-  .rejoindre p {
+  .diapo__competition {
+    font-weight: var(--graisse-normal);
+    color: #cfcfcf;
+  }
+
+  .diapo__duel {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: clamp(2rem, 1.25rem + 2.5vw, 3rem);
+    font-weight: 900;
+    line-height: 0.95;
+    text-transform: uppercase;
+    color: var(--blanc);
+  }
+
+  .diapo__club {
+    color: var(--rouge);
+  }
+
+  .diapo__contre {
+    font-family: var(--police-texte);
+    font-size: var(--taille-sm);
+    font-weight: var(--graisse-gras);
+    text-transform: none;
+    color: #cfcfcf;
+    line-height: 1.6;
+  }
+
+  .diapo__quand {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--espace-2);
+    margin: var(--espace-4) 0 0;
+  }
+
+  .diapo__lieu {
+    width: 100%;
+    font-size: var(--taille-sm);
+    color: #cfcfcf;
+  }
+
+  .prochains__points {
+    display: flex;
+    gap: var(--espace-2);
+    margin: var(--espace-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .point {
+    width: 1.5rem;
+    height: 4px;
+    background: rgb(255 255 255 / 0.3);
+  }
+
+  .point--actif {
+    background: var(--rouge);
+  }
+
+  .affiche__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-3);
+    margin-top: var(--espace-6);
+  }
+
+  .bouton-sport {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3.25rem;
+    padding: 0 var(--espace-6);
+    border: 2px solid var(--rouge);
+    background: var(--rouge);
+    color: var(--blanc);
+    font-weight: var(--graisse-gras);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    /* Bouton en parallélogramme. */
+    clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
+    transition: background var(--duree) var(--courbe), color var(--duree) var(--courbe);
+  }
+
+  .bouton-sport:hover {
+    background: var(--rouge-fonce);
+    border-color: var(--rouge-fonce);
+  }
+
+  .bouton-sport--contour {
+    background: rgb(255 255 255 / 0.12);
+    border-color: transparent;
+  }
+
+  .bouton-sport--contour:hover {
+    background: var(--blanc);
+    border-color: var(--blanc);
+    color: var(--noir);
+  }
+
+  .bouton-sport--blanc {
+    background: var(--blanc);
+    border-color: var(--blanc);
+    color: var(--noir);
+  }
+
+  .bouton-sport--blanc:hover {
+    background: var(--noir);
+    border-color: var(--noir);
+    color: var(--blanc);
+  }
+
+  .bouton-sport:focus-visible {
+    outline: 3px solid var(--blanc);
+    outline-offset: 3px;
+  }
+
+  /* ---------- 2. Bandeau des événements ---------- */
+  .defilant-zone {
+    position: relative;
+    z-index: 2;
+    margin-top: -1.5rem;
+    padding-block: var(--espace-3);
+    overflow: hidden;
+  }
+
+  .defilant {
+    overflow: hidden;
+    background: var(--rouge);
+    color: var(--blanc);
+    transform: rotate(-1.5deg);
+    width: 104%;
+    margin-left: -2%;
+  }
+
+  /* Contenu aligné sur la grille du site. Téléphone : un événement par ligne. */
+  .defilant__piste {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--espace-2);
+    width: min(100% - 2 * var(--gouttiere), var(--largeur-max));
+    margin-inline: auto;
+    padding-block: var(--espace-4);
+  }
+
+  .defilant__entete {
+    flex: none;
+    margin: 0;
+    color: var(--blanc);
+    font-size: var(--taille-base);
+    font-family: var(--police-texte);
+    font-weight: var(--graisse-gras);
+  }
+
+  .defilant__liste {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  .defilant__evenement {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espace-3);
+  }
+
+  /* Grand écran : tout sur une ligne, séparé par un trait ; passage à la ligne si besoin. */
+  @media (min-width: 48rem) {
+    .defilant__piste {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--espace-2) var(--espace-6);
+      padding-block: var(--espace-3);
+    }
+
+    .defilant__liste {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: var(--espace-2) var(--espace-6);
+    }
+
+    .defilant__evenement + .defilant__evenement {
+      padding-left: var(--espace-6);
+      border-left: 2px solid rgb(255 255 255 / 0.35);
+    }
+  }
+
+  .defilant__date {
+    padding: 0.1rem var(--espace-2);
+    background: var(--noir);
+    font-weight: var(--graisse-gras);
+    font-size: var(--taille-sm);
+  }
+
+  .defilant__titre {
+    font-family: var(--police-titre);
+    font-size: clamp(1.25rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 900;
+    text-transform: uppercase;
+  }
+
+  /* ---------- 3. Dernier score ---------- */
+  .score {
+    padding-block: var(--espace-section);
+    background: var(--noir);
+    color: var(--blanc);
+    clip-path: polygon(0 4%, 100% 0, 100% 96%, 0 100%);
+  }
+
+  .tableau {
+    max-width: 52rem;
+  }
+
+  .tableau__titre {
+    margin: 0 0 var(--espace-5);
+    color: var(--blanc);
+    font-size: var(--taille-h3);
+    text-transform: uppercase;
+  }
+
+  .tableau__ligne {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--espace-3);
+  }
+
+  .tableau__equipe {
+    font-weight: var(--graisse-gras);
+    font-size: clamp(0.9375rem, 0.7rem + 1vw, 1.375rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .tableau__equipe--droite {
+    text-align: right;
+  }
+
+  .tableau__chiffres {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-2);
+    font-family: var(--police-titre);
+    font-size: clamp(3.5rem, 1.5rem + 7vw, 8rem);
+    font-weight: 900;
+    line-height: 1;
+    color: var(--rouge);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tableau__separateur {
+    color: #555;
+  }
+
+  .tableau__pied {
+    margin: var(--espace-4) 0 0;
+    color: #bdbdbd;
+  }
+
+  /* ---------- 4. Équipes ---------- */
+  .equipes {
+    padding-block: var(--espace-section);
+  }
+
+  .equipes__titre {
+    margin-bottom: var(--espace-6);
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem);
+    text-transform: uppercase;
+  }
+
+  .equipes__grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--espace-6) var(--espace-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  .carte__lien {
+    display: block;
+    color: var(--noir);
+    text-decoration: none;
+  }
+
+  .carte__cadre {
+    display: block;
+    overflow: hidden;
+    background: var(--noir);
+    /* Photo en parallélogramme. */
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    transition: clip-path 250ms var(--courbe);
+  }
+
+  .carte__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: var(--cx, 50%) var(--cy, 50%);
+    transform: scale(var(--zoom, 1));
+    transform-origin: var(--cx, 50%) var(--cy, 50%);
+    transition: transform 250ms var(--courbe);
+  }
+
+  /* Sans photo : la zone du terrain, en rouge sur fond noir (motif du site). */
+  .carte__photo--vide {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--espace-5) var(--espace-6) 0;
+    background: var(--noir);
+    transform: none;
+  }
+
+  .carte__photo--vide :global(.terrain) {
+    width: 100%;
+    margin-bottom: -2px;
+  }
+
+  .carte__nom {
+    display: block;
+    margin-top: var(--espace-3);
+    font-family: var(--police-titre);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .carte__info {
+    display: block;
+    margin-top: var(--espace-1);
+    padding-left: var(--espace-3);
+    border-left: 4px solid var(--ligne);
+    color: var(--texte-doux);
+  }
+
+  .carte--feminine .carte__info {
+    border-left-color: var(--rouge);
+  }
+
+  .carte--masculine .carte__info {
+    border-left-color: var(--noir);
+  }
+
+  /* La carte se redresse et la photo avance au survol. */
+  .carte__lien:hover .carte__cadre,
+  .carte__lien:focus-visible .carte__cadre {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .carte__lien:hover .carte__photo,
+  .carte__lien:focus-visible .carte__photo {
+    transform: scale(calc(var(--zoom, 1) * 1.06));
+  }
+
+  .carte__lien:hover .carte__nom {
+    color: var(--rouge);
+  }
+
+  /* ---------- 5. Rejoindre ---------- */
+  .rejoindre {
+    padding-block: var(--espace-section);
+    background: var(--rouge);
+    color: var(--blanc);
+    clip-path: polygon(0 6%, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .rejoindre__titre {
+    margin: 0;
+    color: var(--blanc);
+    font-size: clamp(2.5rem, 1rem + 5vw, 5rem);
+    font-weight: 900;
+    line-height: 0.88;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
+  }
+
+  .rejoindre__texte {
+    margin: var(--espace-5) 0 0;
     font-size: var(--taille-lg);
   }
 
@@ -118,12 +873,45 @@ const ficheClub = {
     display: flex;
     flex-wrap: wrap;
     gap: var(--espace-3);
-    margin: var(--espace-6) 0 var(--espace-section);
+    margin-top: var(--espace-6);
   }
 
-  .rejoindre__terrain {
-    width: min(100%, 26rem);
-    justify-self: end;
-    opacity: 0.6;
+  @media (prefers-reduced-motion: reduce) {
+    .carte__cadre,
+    .carte__photo,
+    .bouton-sport {
+      transition: none;
+    }
+  }
+</style>
+
+<!-- Hors du traitement d'Astro : le minifieur réécrit animation + animation-timeline
+     en une forme que les navigateurs rejettent. -->
+<style is:inline>
+  @media (prefers-reduced-motion: no-preference) {
+    /* Changement de match : la carte glisse depuis la gauche. */
+    .diapo--active {
+      animation: entree-duel 450ms cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    @keyframes entree-duel {
+      from { opacity: 0; transform: translateX(-2.5rem); }
+    }
+
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* Les cartes d'équipe arrivent en biais. */
+      .carte {
+        animation-name: carte-arrive;
+        animation-fill-mode: both;
+        animation-timing-function: ease-out;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+      @keyframes carte-arrive {
+        from { opacity: 0; transform: translateX(-3rem) skewX(-4deg); }
+      }
+    }
   }
 </style>

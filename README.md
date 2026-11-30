@@ -184,6 +184,40 @@ ffmpeg -ss 1 -i public/video/bandeau-720.mp4 -frames:v 1 -c:v libwebp -quality 7
 Puis décommenter `videoAccueil` dans `src/config/site.ts`.
 La vidéo ne se lance pas si le visiteur a réduit les animations ou active l'économie de données : l'image fixe s'affiche à la place.
 
+## Événements de l'accueil
+
+Le bandeau rouge « À venir au club », sous la vidéo de l'accueil, lit `src/content/evenements.json` :
+
+```json
+[
+  { "id": "tournoi-2027", "date": "2027-03-06", "titre": "Tournoi de hand" },
+  { "id": "50-ans-du-club", "date": "2027-06-05", "titre": "Les 50 ans du club" }
+]
+```
+
+- `id` : un nom court, unique, sans espace ni accent.
+- `date` : le jour, au format AAAA-MM-JJ. L'ordre dans le fichier n'a pas d'importance, le site trie par date.
+- `titre` : 40 caractères au plus, pour tenir sur la bande.
+- Un événement disparaît tout seul le lendemain de sa date, au plus tard après la publication de la nuit. On peut le supprimer du fichier ensuite.
+- Sans événement à venir, le bandeau disparaît.
+
+## Cadrage des photos d'équipe sur l'accueil
+
+Sur l'accueil, chaque photo d'équipe est zoomée sur le groupe pour que toutes les cartes se ressemblent. Le réglage est dans la fiche de l'équipe (`src/content/equipes/…json`), à côté de la photo :
+
+```json
+"photo": {
+  "src": "../../assets/equipes/u15-f.jpg",
+  "alt": "…",
+  "cadrage": { "zoom": 1.7, "x": 48, "y": 60 }
+}
+```
+
+- `zoom` : 1 = photo entière ; 1.5 = moitié plus près (3 au plus).
+- `x`, `y` : centre du groupe, en % de la largeur et de la hauteur de la photo (50, 50 = le milieu).
+- Sans `cadrage`, la photo est montrée entière. Après un changement de photo, revoir ces trois nombres.
+- Une équipe sans photo affiche la zone du terrain en rouge sur fond noir.
+
 ## Photo d'en-tête de page
 
 Chaque page interne a un en-tête noir avec le motif du terrain. Pour y mettre une photo à la place :

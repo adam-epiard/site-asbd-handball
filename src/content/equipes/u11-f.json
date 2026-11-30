@@ -6,7 +6,8 @@
   "naissances": "2016-17-18",
   "photo": {
     "src": "../../assets/equipes/u11-f.jpg",
-    "alt": "L'équipe U11 F de l'ASBD en maillots rouges, posant devant un but de handball"
+    "alt": "L'équipe U11 F de l'ASBD en maillots rouges, posant devant un but de handball",
+    "cadrage": { "zoom": 1.2, "x": 49, "y": 60 }
   },
   "entrainements": [
     {

@@ -6,7 +6,8 @@
   "naissances": "2015-16-17",
   "photo": {
     "src": "../../assets/equipes/u12-m.jpg",
-    "alt": "L'équipe U12 M de l'ASBD en maillots rouges, posant devant un but de handball"
+    "alt": "L'équipe U12 M de l'ASBD en maillots rouges, posant devant un but de handball",
+    "cadrage": { "zoom": 1.4, "x": 50, "y": 63 }
   },
   "entrainements": [
     {

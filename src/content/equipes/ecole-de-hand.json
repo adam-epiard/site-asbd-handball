@@ -6,7 +6,8 @@
   "naissances": "2018-19-20",
   "photo": {
     "src": "../../assets/equipes/ecole-de-hand.jpg",
-    "alt": "Les enfants de l'école de hand de l'ASBD en maillots rouges, ballons en main, devant un but"
+    "alt": "Les enfants de l'école de hand de l'ASBD en maillots rouges, ballons en main, devant un but",
+    "cadrage": { "zoom": 1.45, "x": 44, "y": 66 }
   },
   "entrainements": [
     {

@@ -106,6 +106,17 @@ const equipes = defineCollection({
           src: image(),
           /** Texte alternatif obligatoire dès qu'une photo est fournie. */
           alt: z.string().min(1),
+          /**
+           * Cadrage sur la carte de l'accueil : zoom (1 = photo entière) et centre du groupe,
+           * en % de la largeur (x) et de la hauteur (y). Absent : photo entière, centrée.
+           */
+          cadrage: z
+            .object({
+              zoom: z.number().min(1).max(3),
+              x: z.number().min(0).max(100),
+              y: z.number().min(0).max(100),
+            })
+            .optional(),
         })
         .optional(),
       /**
@@ -165,6 +176,19 @@ const pages = defineCollection({
 });
 
 /** Bureau et commissions du club. */
+/**
+ * Événements du club affichés sur l'accueil (bandeau « À venir au club »).
+ * Un événement disparaît tout seul le lendemain de sa date.
+ */
+const evenements = defineCollection({
+  loader: file('src/content/evenements.json'),
+  schema: z.object({
+    /** Jour de l'événement, AAAA-MM-JJ. */
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    titre: z.string().min(1).max(40),
+  }),
+});
+
 const membres = defineCollection({
   loader: file('src/content/membres.json'),
   schema: ({ image }) =>
@@ -204,4 +228,4 @@ const entetes = defineCollection({
     }),
 });
 
-export const collections = { equipes, pages, membres, partenaires, resultats, entetes };
+export const collections = { equipes, pages, evenements, membres, partenaires, resultats, entetes };
