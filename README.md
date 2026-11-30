@@ -47,7 +47,7 @@ src/
   styles/tokens.css   design system : couleurs, polices, tailles, espacements
   styles/global.css   styles de base des éléments HTML
   components/matchs/  blocs matchs : carte, liste, classement, matchs de la semaine
-public/               copié tel quel : .htaccess (redirections), robots.txt, favicon
+public/               copié tel quel : .htaccess (redirections), robots.txt, favicon.ico et favicon-96.png (ballon du logo)
   gazette/            les PDF de la gazette (« AAAA-MM Titre.pdf »)
 scripts/              synchronisation FFHB (ffhb-sync.mjs, ffhb/), aperçus de la gazette
 tests/                tests (node --test) et pages FFHB d'exemple

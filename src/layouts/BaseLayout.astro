@@ -31,7 +31,8 @@ const canonique = new URL(Astro.url.pathname, Astro.site);
 // Image affichée quand une page est partagée (Facebook, e-mail, messageries).
 const partage = await getImage({ src: imagePartage, width: 1200, height: 630, format: 'jpg' });
 const urlPartage = new URL(partage.src, Astro.site);
-// Icône d'écran d'accueil sur iPhone (le favicon SVG n'y est pas pris en charge).
+// Icône d'écran d'accueil sur iPhone : le logo complet, lisible à cette taille.
+// L'icône d'onglet (public/favicon.ico, favicon-96.png) est recadrée sur le ballon du logo.
 const iconeApple = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
 
 const construitLe = new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' });
@@ -62,7 +63,8 @@ const construitLe = new Date().toLocaleString('fr-FR', { dateStyle: 'short', tim
     <Font cssVariable="--font-titre" preload />
     <Font cssVariable="--font-texte" preload={[{ style: 'normal' }]} />
 
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href={iconeApple.src} />
     <slot name="head" />
     <meta name="theme-color" content="#e10600" />
