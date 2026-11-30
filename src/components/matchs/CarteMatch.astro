@@ -38,7 +38,7 @@ const afficherScores = variante === 'resultat' && match.joue;
   <ul class="carte-match__camps" aria-label="Équipes et score">
     {
       camps.map((camp, i) => (
-        <li class:list={['carte-match__camp', { 'carte-match__camp--club': camp.club }]}>
+        <li class:list={['carte-match__camp', { 'carte-match__camp--club': camp.club, 'carte-match__camp--score': afficherScores }]}>
           <span class="carte-match__nom">{nomEquipe(camp)}</span>
           {afficherScores ? <span class="carte-match__score">{camp.score}</span> : i === 0 && <span class="carte-match__contre">contre</span>}
         </li>
@@ -146,9 +146,22 @@ const afficherScores = variante === 'resultat' && match.joue;
     line-height: 1.05;
   }
 
+  /* Avec le score : le score reste à droite, sur la première ligne du nom ;
+     c'est le nom qui passe à la ligne s'il est long. */
+  .carte-match__camp--score {
+    flex-wrap: nowrap;
+  }
+
+  .carte-match__camp--score .carte-match__nom {
+    flex: 1;
+    min-width: 0;
+  }
+
   .carte-match__nom {
     font-size: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
     overflow-wrap: anywhere;
+    /* Lignes de longueur égale : pas de « 1 » seul en bout de nom. */
+    text-wrap: balance;
   }
 
   .carte-match__camp--club .carte-match__nom {
