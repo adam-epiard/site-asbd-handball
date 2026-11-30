@@ -120,12 +120,25 @@ const description = `${descriptionParts.join(', ')} : ${contenu}.`;
 </BaseLayout>
 
 <style>
+  /* Bas coupé en diagonale avec liseré rouge, comme l'en-tête des autres pages. */
   .entete-equipe {
+    --coupe: 2.5rem;
+    position: relative;
     background: var(--noir);
     color: var(--blanc);
     padding-top: var(--espace-7);
-    border-bottom: 4px solid var(--rouge);
     overflow: hidden;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--coupe)));
+  }
+
+  .entete-equipe::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: var(--rouge);
+    clip-path: polygon(0 calc(100% - var(--coupe) - 5px), 100% calc(100% - 5px), 100% 100%, 0 calc(100% - var(--coupe)));
+    pointer-events: none;
   }
 
   .entete-equipe__grille {
@@ -141,11 +154,15 @@ const description = `${descriptionParts.join(', ')} : ${contenu}.`;
   }
 
   .entete-equipe__texte {
-    padding-bottom: var(--espace-6);
+    padding-bottom: calc(var(--espace-6) + var(--coupe));
   }
 
   .entete-equipe h1 {
     color: var(--blanc);
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
   }
 
   .entete-equipe__retour {
@@ -175,7 +192,8 @@ const description = `${descriptionParts.join(', ')} : ${contenu}.`;
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: var(--rayon) var(--rayon) 0 0;
+    /* Photo en biais, comme sur les cartes d'équipe ; le bas suit la coupe de l'en-tête. */
+    clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
   }
 
   .entete-equipe__terrain {

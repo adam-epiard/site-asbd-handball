@@ -1,130 +1,137 @@
 ---
 /**
- * Carte d'une équipe : photo, nom, catégorie, niveau.
- * Toute la carte est cliquable (le lien est sur le nom).
- * Sans photo, la carte affiche le motif du terrain au lieu d'un texte d'attente.
+ * Carte d'une équipe (accueil, pages Équipes féminines et masculines) :
+ * photo en biais cadrée sur le groupe (photo.cadrage de la fiche), nom en capitales,
+ * années de naissance ou niveau, liseré de la couleur de la catégorie.
+ * Toute la carte est un lien ; au survol, la photo se redresse et avance.
+ * Sans photo : la zone du terrain, en rouge sur fond noir.
  */
-import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import TraitsTerrain from './TraitsTerrain.astro';
-import Etiquette from './Etiquette.astro';
+import { infoEquipe, libelleCategorie, lienEquipe, type Equipe } from '../../lib/equipes';
 
 interface Props {
-  nom: string;
-  href: string;
-  categorie?: string;
-  niveau?: string;
-  photo?: { src: ImageMetadata; alt: string };
+  equipe: Equipe;
 }
 
-const { nom, href, categorie, niveau, photo } = Astro.props;
+const { equipe } = Astro.props;
+const { nom, photo, categorie } = equipe.data;
+const cadrage = photo?.cadrage;
+const styleCadrage = cadrage ? `--zoom: ${cadrage.zoom}; --cx: ${cadrage.x}%; --cy: ${cadrage.y}%` : undefined;
 ---
 
-<article class="carte-equipe">
-  <div class="carte-equipe__visuel">
+<a class={`carte-equipe carte-equipe--${categorie}`} href={lienEquipe(equipe)}>
+  <span class="carte-equipe__cadre" style={styleCadrage}>
     {
       photo ? (
         <Image
-          src={photo.src}
-          alt={photo.alt}
-          widths={[400, 800]}
-          sizes="(min-width: 60rem) 25vw, (min-width: 40rem) 50vw, 100vw"
           class="carte-equipe__photo"
+          src={photo.src}
+          alt=""
+          widths={[400, 800]}
+          sizes="(min-width: 60rem) 24rem, (min-width: 40rem) 50vw, 90vw"
         />
       ) : (
-        <TraitsTerrain couleur="ligne" class="carte-equipe__terrain" />
+        <span class="carte-equipe__photo carte-equipe__photo--vide" aria-hidden="true">
+          <TraitsTerrain couleur="rouge" />
+        </span>
       )
     }
-  </div>
-  <div class="carte-equipe__corps">
-    <h3 class="carte-equipe__nom">
-      <a href={href}>{nom}</a>
-    </h3>
-    {
-      (categorie || niveau) && (
-        <p class="carte-equipe__infos">
-          {categorie && <Etiquette>{categorie}</Etiquette>}
-          {niveau && <span>{niveau}</span>}
-        </p>
-      )
-    }
-  </div>
-</article>
+  </span>
+  <span class="carte-equipe__nom">{nom}</span>
+  <span class="carte-equipe__info">{infoEquipe(equipe) ?? libelleCategorie(equipe)}</span>
+</a>
 
 <style>
   .carte-equipe {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    background: var(--blanc);
-    border: var(--trait);
-    border-radius: var(--rayon);
-    overflow: hidden;
-    transition: border-color var(--duree) var(--courbe);
-  }
-
-  .carte-equipe:hover {
-    border-color: var(--noir);
-  }
-
-  .carte-equipe:focus-within {
-    outline: 3px solid var(--focus);
-    outline-offset: 3px;
-  }
-
-  .carte-equipe__visuel {
-    aspect-ratio: 4 / 3;
-    background: var(--gris-salle);
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .carte-equipe__photo {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .carte-equipe__terrain {
-    width: 85%;
-    margin-inline: auto;
-  }
-
-  .carte-equipe__corps {
-    padding: var(--espace-4) var(--espace-4) var(--espace-5);
-  }
-
-  .carte-equipe__nom {
-    margin: 0;
-    font-family: var(--police-titre);
-    font-size: 1.75rem;
-    font-weight: var(--graisse-titre);
-    line-height: 1.05;
-  }
-
-  .carte-equipe__nom a {
+    display: block;
     color: var(--noir);
     text-decoration: none;
   }
 
-  /* Le lien couvre toute la carte. */
-  .carte-equipe__nom a::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+  .carte-equipe__cadre {
+    display: block;
+    overflow: hidden;
+    background: var(--noir);
+    /* Photo en parallélogramme. */
+    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+    transition: clip-path 250ms var(--courbe);
   }
 
-  .carte-equipe__nom a:focus-visible {
-    outline: none;
+  .carte-equipe__photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: var(--cx, 50%) var(--cy, 50%);
+    transform: scale(var(--zoom, 1));
+    transform-origin: var(--cx, 50%) var(--cy, 50%);
+    transition: transform 250ms var(--courbe);
   }
 
-  .carte-equipe__infos {
+  .carte-equipe__photo--vide {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--espace-2) var(--espace-3);
-    margin: var(--espace-3) 0 0;
-    font-size: var(--taille-sm);
+    align-items: flex-end;
+    justify-content: center;
+    padding: var(--espace-5) var(--espace-6) 0;
+    transform: none;
+  }
+
+  .carte-equipe__photo--vide :global(.terrain) {
+    width: 100%;
+    margin-bottom: -2px;
+  }
+
+  .carte-equipe__nom {
+    display: block;
+    margin-top: var(--espace-3);
+    font-family: var(--police-titre);
+    font-size: 2.25rem;
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .carte-equipe__info {
+    display: block;
+    margin-top: var(--espace-1);
+    padding-left: var(--espace-3);
+    border-left: 4px solid var(--ligne);
     color: var(--texte-doux);
+  }
+
+  .carte-equipe--feminine .carte-equipe__info {
+    border-left-color: var(--rouge);
+  }
+
+  .carte-equipe--masculine .carte-equipe__info {
+    border-left-color: var(--noir);
+  }
+
+  /* La photo se redresse et avance au survol ou au clavier. */
+  .carte-equipe:hover .carte-equipe__cadre,
+  .carte-equipe:focus-visible .carte-equipe__cadre {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .carte-equipe:hover .carte-equipe__photo:not(.carte-equipe__photo--vide),
+  .carte-equipe:focus-visible .carte-equipe__photo:not(.carte-equipe__photo--vide) {
+    transform: scale(calc(var(--zoom, 1) * 1.06));
+  }
+
+  .carte-equipe:hover .carte-equipe__nom {
+    color: var(--rouge);
+  }
+
+  .carte-equipe:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .carte-equipe__cadre,
+    .carte-equipe__photo {
+      transition: none;
+    }
   }
 </style>

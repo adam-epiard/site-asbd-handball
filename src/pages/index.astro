@@ -4,17 +4,17 @@
  *   1. La vidéo du club, et une carte qui fait défiler le prochain match de chaque équipe (seniors d'abord).
  *   2. Le bandeau « À venir au club » (src/content/evenements.json).
  *   3. Le dernier score.
- *   4. Les équipes en cartes inclinées (cadrage des photos : champ photo.cadrage des fiches d'équipe).
- *   5. Les matchs de la semaine, l'appel à rejoindre le club, puis le bandeau des partenaires.
+ *   4. Les équipes (GrilleEquipes : cartes inclinées, cadrage dans photo.cadrage des fiches).
+ *   5. L'appel à rejoindre le club, puis le bandeau des partenaires (la liste complète des matchs est sur /matchs/).
  * Sans JavaScript ou avec « réduire les animations », tout reste lisible et immobile.
  * La petite barre de logos collée en bas de l'écran est retirée ici : la page bouge déjà en haut.
  */
 import { getCollection } from 'astro:content';
-import { getImage, Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import MatchsSemaine from '../components/matchs/MatchsSemaine.astro';
-import TraitsTerrain from '../components/ui/TraitsTerrain.astro';
-import { getEquipes, infoEquipe, libelleCategorie, lienEquipe, type Equipe } from '../lib/equipes';
+import Bouton from '../components/ui/Bouton.astro';
+import GrilleEquipes from '../components/GrilleEquipes.astro';
+import { getEquipes } from '../lib/equipes';
 import { libelleDateEvenement, prochainsEvenements } from '../lib/evenements';
 import {
   dernierResultat,
@@ -48,12 +48,6 @@ const estSenior = (m: Match) => m.equipe.id.startsWith('seniors');
 const dejaVues = new Set<string>();
 const unParEquipe = matchsAVenir(matchs, maintenant).filter((m) => !dejaVues.has(m.equipe.id) && dejaVues.add(m.equipe.id));
 const diapos = [...unParEquipe.filter(estSenior), ...unParEquipe.filter((m) => !estSenior(m))];
-
-// Cadrage de la photo sur la carte d'équipe (voir photo.cadrage dans les fiches).
-const styleCadrage = (equipe: Equipe) => {
-  const c = equipe.data.photo?.cadrage;
-  return c ? `--zoom: ${c.zoom}; --cx: ${c.x}%; --cy: ${c.y}%` : undefined;
-};
 
 const logoFiche = await getImage({ src: logoClub, width: 512, height: 512, format: 'png' });
 // Fiche du club lue par les moteurs de recherche (nom, adresse, réseaux).
@@ -92,8 +86,8 @@ const ficheClub = {
         <h1 id="titre-affiche" class="affiche__titre">Le club de handball de La Bruffière</h1>
         <p class="affiche__intro">Des équipes filles et garçons, du baby hand aux seniors.</p>
         <div class="affiche__actions">
-          <a class="bouton-sport" href="#equipes">Trouver mon équipe</a>
-          <a class="bouton-sport bouton-sport--contour" href="/matchs/">Tous les matchs</a>
+          <Bouton href="#equipes">Trouver mon équipe</Bouton>
+          <Bouton href="/matchs/" variante="contour-inverse">Tous les matchs</Bouton>
         </div>
       </div>
 
@@ -204,31 +198,10 @@ const ficheClub = {
   <section class="equipes" aria-labelledby="equipes">
     <div class="conteneur">
       <h2 id="equipes" class="equipes__titre">Nos équipes</h2>
-      <ul class="equipes__grille">
-        {
-          equipes.map((equipe) => (
-            <li class={`carte carte--${equipe.data.categorie}`}>
-              <a class="carte__lien" href={lienEquipe(equipe)}>
-                <span class="carte__cadre" style={styleCadrage(equipe)}>
-                  {equipe.data.photo ? (
-                    <Image class="carte__photo" src={equipe.data.photo.src} alt="" widths={[400, 800]} sizes="(min-width: 60rem) 24rem, 90vw" />
-                  ) : (
-                    <span class="carte__photo carte__photo--vide" aria-hidden="true">
-                      <TraitsTerrain couleur="rouge" />
-                    </span>
-                  )}
-                </span>
-                <span class="carte__nom">{equipe.data.nom}</span>
-                <span class="carte__info">{infoEquipe(equipe) ?? libelleCategorie(equipe)}</span>
-              </a>
-            </li>
-          ))
-        }
-      </ul>
+      <GrilleEquipes equipes={equipes} />
     </div>
   </section>
 
-  <MatchsSemaine lien={{ href: '/matchs/', label: 'Tous les matchs' }} />
 
   <!-- 6. Rejoindre le club -->
   <section class="rejoindre" aria-labelledby="titre-rejoindre">
@@ -236,8 +209,8 @@ const ficheClub = {
       <h2 id="titre-rejoindre" class="rejoindre__titre">Rejoignez l'équipe</h2>
       <p class="rejoindre__texte">Filles et garçons, dès 3 ans. La licence se prend en ligne.</p>
       <div class="rejoindre__actions">
-        <a class="bouton-sport bouton-sport--blanc" href="/licences/">Prendre une licence</a>
-        <a class="bouton-sport bouton-sport--contour" href="/entrainement/">Voir les horaires</a>
+        <Bouton href="/licences/" variante="inverse">Prendre une licence</Bouton>
+        <Bouton href="/entrainement/" variante="contour-inverse">Voir les horaires</Bouton>
       </div>
     </div>
   </section>
@@ -544,56 +517,6 @@ const ficheClub = {
     margin-top: var(--espace-6);
   }
 
-  .bouton-sport {
-    display: inline-flex;
-    align-items: center;
-    min-height: 3.25rem;
-    padding: 0 var(--espace-6);
-    border: 2px solid var(--rouge);
-    background: var(--rouge);
-    color: var(--blanc);
-    font-weight: var(--graisse-gras);
-    text-decoration: none;
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
-    /* Bouton en parallélogramme. */
-    clip-path: polygon(0.75rem 0, 100% 0, calc(100% - 0.75rem) 100%, 0 100%);
-    transition: background var(--duree) var(--courbe), color var(--duree) var(--courbe);
-  }
-
-  .bouton-sport:hover {
-    background: var(--rouge-fonce);
-    border-color: var(--rouge-fonce);
-  }
-
-  .bouton-sport--contour {
-    background: rgb(255 255 255 / 0.12);
-    border-color: transparent;
-  }
-
-  .bouton-sport--contour:hover {
-    background: var(--blanc);
-    border-color: var(--blanc);
-    color: var(--noir);
-  }
-
-  .bouton-sport--blanc {
-    background: var(--blanc);
-    border-color: var(--blanc);
-    color: var(--noir);
-  }
-
-  .bouton-sport--blanc:hover {
-    background: var(--noir);
-    border-color: var(--noir);
-    color: var(--blanc);
-  }
-
-  .bouton-sport:focus-visible {
-    outline: 3px solid var(--blanc);
-    outline-offset: 3px;
-  }
-
   /* ---------- 2. Bandeau des événements ---------- */
   .defilant-zone {
     position: relative;
@@ -753,98 +676,6 @@ const ficheClub = {
     text-transform: uppercase;
   }
 
-  .equipes__grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
-    gap: var(--espace-6) var(--espace-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    max-width: none;
-  }
-
-  .carte__lien {
-    display: block;
-    color: var(--noir);
-    text-decoration: none;
-  }
-
-  .carte__cadre {
-    display: block;
-    overflow: hidden;
-    background: var(--noir);
-    /* Photo en parallélogramme. */
-    clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
-    transition: clip-path 250ms var(--courbe);
-  }
-
-  .carte__photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: var(--cx, 50%) var(--cy, 50%);
-    transform: scale(var(--zoom, 1));
-    transform-origin: var(--cx, 50%) var(--cy, 50%);
-    transition: transform 250ms var(--courbe);
-  }
-
-  /* Sans photo : la zone du terrain, en rouge sur fond noir (motif du site). */
-  .carte__photo--vide {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: var(--espace-5) var(--espace-6) 0;
-    background: var(--noir);
-    transform: none;
-  }
-
-  .carte__photo--vide :global(.terrain) {
-    width: 100%;
-    margin-bottom: -2px;
-  }
-
-  .carte__nom {
-    display: block;
-    margin-top: var(--espace-3);
-    font-family: var(--police-titre);
-    font-size: 2.5rem;
-    font-weight: 900;
-    line-height: 1;
-    text-transform: uppercase;
-  }
-
-  .carte__info {
-    display: block;
-    margin-top: var(--espace-1);
-    padding-left: var(--espace-3);
-    border-left: 4px solid var(--ligne);
-    color: var(--texte-doux);
-  }
-
-  .carte--feminine .carte__info {
-    border-left-color: var(--rouge);
-  }
-
-  .carte--masculine .carte__info {
-    border-left-color: var(--noir);
-  }
-
-  /* La carte se redresse et la photo avance au survol. */
-  .carte__lien:hover .carte__cadre,
-  .carte__lien:focus-visible .carte__cadre {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  .carte__lien:hover .carte__photo,
-  .carte__lien:focus-visible .carte__photo {
-    transform: scale(calc(var(--zoom, 1) * 1.06));
-  }
-
-  .carte__lien:hover .carte__nom {
-    color: var(--rouge);
-  }
-
   /* ---------- 5. Rejoindre ---------- */
   .rejoindre {
     padding-block: var(--espace-section);
@@ -876,13 +707,6 @@ const ficheClub = {
     margin-top: var(--espace-6);
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .carte__cadre,
-    .carte__photo,
-    .bouton-sport {
-      transition: none;
-    }
-  }
 </style>
 
 <!-- Hors du traitement d'Astro : le minifieur réécrit animation + animation-timeline
@@ -902,7 +726,7 @@ const ficheClub = {
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
       /* Les cartes d'équipe arrivent en biais. */
-      .carte {
+      .carte-equipe {
         animation-name: carte-arrive;
         animation-fill-mode: both;
         animation-timing-function: ease-out;

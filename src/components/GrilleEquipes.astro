@@ -1,9 +1,10 @@
 ---
 /**
- * Grille de cartes d'équipe, à partir des fichiers de src/content/equipes/.
+ * Grille de cartes d'équipe (accueil, pages Équipes féminines et masculines),
+ * à partir des fichiers de src/content/equipes/.
  */
 import CarteEquipe from './ui/CarteEquipe.astro';
-import { infoEquipe, libelleCategorie, lienEquipe, type Equipe } from '../lib/equipes';
+import type { Equipe } from '../lib/equipes';
 
 interface Props {
   equipes: Equipe[];
@@ -12,24 +13,24 @@ interface Props {
 const { equipes } = Astro.props;
 ---
 
-<div class="grille-equipes">
+<ul class="grille-equipes">
   {
     equipes.map((equipe) => (
-      <CarteEquipe
-        nom={equipe.data.nom}
-        href={lienEquipe(equipe)}
-        categorie={libelleCategorie(equipe)}
-        niveau={infoEquipe(equipe)}
-        photo={equipe.data.photo}
-      />
+      <li class="grille-equipes__element">
+        <CarteEquipe equipe={equipe} />
+      </li>
     ))
   }
-</div>
+</ul>
 
 <style>
   .grille-equipes {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
-    gap: var(--espace-5);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: var(--espace-6) var(--espace-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: none;
   }
 </style>

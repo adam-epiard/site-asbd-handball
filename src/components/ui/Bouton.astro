@@ -60,64 +60,86 @@ const classes = ['bouton', `bouton--${variante}`, classe];
 }
 
 <style>
+  /*
+   * Bouton en biais, en capitales, comme sur les affiches de match.
+   * Le fond et le contour sont dessinés sur ::before, incliné ;
+   * le texte reste droit et le contour reste entier.
+   */
   .bouton {
+    --fond-bouton: transparent;
+    --bord-bouton: transparent;
+    position: relative;
+    isolation: isolate;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: var(--espace-2);
     min-height: var(--cible-tactile);
-    padding: var(--espace-2) var(--espace-5);
-    border: 2px solid transparent;
-    border-radius: var(--rayon-bouton);
+    padding: var(--espace-2) var(--espace-6);
+    border: 0;
+    background: none;
     font: inherit;
     font-weight: var(--graisse-gras);
     line-height: 1.2;
     text-align: center;
     text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
     cursor: pointer;
+    transition: color var(--duree) var(--courbe);
+  }
+
+  .bouton::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--fond-bouton);
+    border: 2px solid var(--bord-bouton);
+    transform: skewX(-12deg);
     transition:
       background-color var(--duree) var(--courbe),
-      color var(--duree) var(--courbe),
       border-color var(--duree) var(--courbe);
   }
 
   .bouton--primaire {
-    background: var(--action);
+    --fond-bouton: var(--action);
     color: var(--action-texte);
   }
 
   .bouton--primaire:hover {
-    background: var(--action-survol);
+    --fond-bouton: var(--action-survol);
   }
 
   .bouton--secondaire {
-    background: transparent;
-    border-color: var(--noir);
+    --bord-bouton: var(--noir);
     color: var(--noir);
   }
 
   .bouton--secondaire:hover {
-    background: var(--noir);
+    --fond-bouton: var(--noir);
     color: var(--blanc);
   }
 
   .bouton--inverse {
-    background: var(--blanc);
+    --fond-bouton: var(--blanc);
     color: var(--noir);
   }
 
   .bouton--inverse:hover {
-    background: var(--gris-salle);
+    --fond-bouton: var(--noir);
+    --bord-bouton: var(--noir);
+    color: var(--blanc);
   }
 
   .bouton--contour-inverse {
-    background: transparent;
-    border-color: var(--blanc);
+    --fond-bouton: rgb(255 255 255 / 0.12);
+    --bord-bouton: var(--blanc);
     color: var(--blanc);
   }
 
   .bouton--contour-inverse:hover {
-    background: var(--blanc);
+    --fond-bouton: var(--blanc);
     color: var(--noir);
   }
 
@@ -126,10 +148,17 @@ const classes = ['bouton', `bouton--${variante}`, classe];
   }
 
   .bouton[disabled] {
-    background: var(--gris-salle);
-    border-color: var(--ligne);
+    --fond-bouton: var(--gris-salle);
+    --bord-bouton: var(--ligne);
     color: var(--texte-doux);
     cursor: not-allowed;
     transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bouton,
+    .bouton::before {
+      transition: none;
+    }
   }
 </style>

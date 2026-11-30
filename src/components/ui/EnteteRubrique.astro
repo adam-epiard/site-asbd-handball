@@ -1,6 +1,7 @@
 ---
 /**
- * En-tête commun des pages internes : bandeau noir, liseré rouge, titre blanc.
+ * En-tête commun des pages internes : bandeau noir coupé en diagonale, liseré rouge,
+ * titre blanc en capitales penchées.
  * Même famille que l'ouverture de l'accueil, mais bien plus bas : le contenu
  * de la page reste visible dès l'ouverture.
  *
@@ -67,14 +68,27 @@ const Titre = niveau;
 </header>
 
 <style>
+  /* Bas coupé en diagonale, liseré rouge sur la coupe : même famille que l'accueil.
+     La coupe descend vers la droite pour laisser le motif du terrain entier. */
   .entete-rubrique {
+    --coupe: 2.5rem;
     position: relative;
     padding-block: var(--espace-7);
     background: var(--noir);
     color: var(--blanc);
-    border-bottom: 4px solid var(--rouge);
     overflow: hidden;
     isolation: isolate;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - var(--coupe)));
+  }
+
+  .entete-rubrique::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: var(--rouge);
+    clip-path: polygon(0 calc(100% - var(--coupe) - 5px), 100% calc(100% - 5px), 100% 100%, 0 calc(100% - var(--coupe)));
+    pointer-events: none;
   }
 
   .entete-rubrique__texte {
@@ -90,8 +104,12 @@ const Titre = niveau;
   }
 
   .entete-rubrique__titre {
-    max-width: 24ch;
+    max-width: 20ch;
     color: var(--blanc);
+    font-weight: 900;
+    text-transform: uppercase;
+    transform: skewX(-6deg);
+    transform-origin: left bottom;
   }
 
   .entete-rubrique__intro {
@@ -126,6 +144,11 @@ const Titre = niveau;
      du motif (14rem de large, soit 7rem de haut) pour qu'il ne passe jamais derrière les lignes. */
   .entete-rubrique:not(.entete-rubrique--photo) {
     padding-bottom: calc(7rem + var(--espace-4));
+  }
+
+  /* Avec photo, la coupe en diagonale prend un peu de place en bas. */
+  .entete-rubrique--photo {
+    padding-bottom: calc(var(--espace-7) + var(--coupe));
   }
 
   /* ---------- Version photo ---------- */
