@@ -12,9 +12,17 @@
  * est retenu pendant la visite. Tant que la barre est affichée, la page garde une marge
  * en bas pour que l'élément qui a le focus clavier ne passe jamais dessous.
  * Sans JavaScript, la barre ne s'affiche pas.
+ * `barre={false}` retire cette barre (accueil : la page bouge déjà assez en haut).
  */
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
+
+interface Props {
+  /** Afficher la petite barre de logos collée en bas de l'écran. */
+  barre?: boolean;
+}
+
+const { barre = true } = Astro.props;
 
 const partenaires = (await getCollection('partenaires')).sort((a, b) => a.data.ordre - b.data.ordre);
 // Vitesse constante quel que soit le nombre de logos : environ 3 secondes par logo.
@@ -60,7 +68,7 @@ const logosBarre = partenaires.flatMap((p) => (p.data.logo ? [p.data.logo] : [])
 }
 
 {
-  logosBarre.length > 0 && (
+  barre && logosBarre.length > 0 && (
     <div class="barre-partenaires" inert data-barre-partenaires>
       <div class="barre-partenaires__fenetre" aria-hidden="true">
         <div class="barre-partenaires__piste" style={`--duree-defilement: ${dureeDefilement}`}>

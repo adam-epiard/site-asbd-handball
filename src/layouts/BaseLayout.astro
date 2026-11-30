@@ -19,11 +19,19 @@ interface Props {
   description?: string;
   /** Afficher le bandeau défilant des partenaires (masqué sur la page Partenaires). */
   bandeauPartenaires?: boolean;
+  /** Afficher la petite barre de logos collée en bas de l'écran (retirée sur l'accueil). */
+  barrePartenaires?: boolean;
   /** Exclure cette page des moteurs de recherche (pages de confirmation...). */
   noindex?: boolean;
 }
 
-const { titre, description = site.description, bandeauPartenaires = true, noindex = false } = Astro.props;
+const {
+  titre,
+  description = site.description,
+  bandeauPartenaires = true,
+  barrePartenaires = true,
+  noindex = false,
+} = Astro.props;
 
 const titreComplet = Astro.url.pathname === '/' ? `${site.nom} : ${titre}` : `${titre} | ${site.nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
@@ -77,7 +85,7 @@ const construitLe = new Date().toLocaleString('fr-FR', { dateStyle: 'short', tim
     <main id="contenu">
       <slot />
     </main>
-    {bandeauPartenaires && <BandeauPartenaires />}
+    {bandeauPartenaires && <BandeauPartenaires barre={barrePartenaires} />}
     <Footer />
   </body>
 </html>
