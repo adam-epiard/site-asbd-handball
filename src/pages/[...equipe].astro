@@ -22,7 +22,7 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 const { equipe } = Astro.props;
-const { nom, photo, coachs, joueurs, afficherJoueurs, entrainements, categorie } = equipe.data;
+const { nom, photo, coachs, joueurs, afficherJoueurs, entrainements, categorie, presentation } = equipe.data;
 const info = infoEquipe(equipe);
 
 const rubrique =
@@ -35,7 +35,8 @@ const rubrique =
 const effectif = afficherJoueurs ? joueurs : [];
 const descriptionParts = [`${nom}, équipe de l'ASBD Vendée Handball à La Bruffière`];
 if (info) descriptionParts.push(info.toLowerCase());
-const description = `${descriptionParts.join(', ')} : entraînements, coachs et matchs.`;
+const contenu = coachs.length > 0 ? 'entraînements, coachs et matchs' : 'entraînements et matchs';
+const description = `${descriptionParts.join(', ')} : ${contenu}.`;
 ---
 
 <BaseLayout titre={nom} description={description}>
@@ -48,6 +49,7 @@ const description = `${descriptionParts.join(', ')} : entraînements, coachs et 
           <Etiquette variante="rouge">{libelleCategorie(equipe)}</Etiquette>
           {info && <span>{info}</span>}
         </p>
+        {presentation && <p class="entete-equipe__presentation">{presentation}</p>}
       </div>
       {
         photo ? (
@@ -160,6 +162,13 @@ const description = `${descriptionParts.join(', ')} : entraînements, coachs et 
     align-items: center;
     gap: var(--espace-2) var(--espace-3);
     color: #e6e6e6; /* gris clair sur noir, comme l'en-tête des pages internes */
+  }
+
+  .entete-equipe__presentation {
+    max-width: var(--mesure);
+    margin: var(--espace-4) 0 0;
+    font-size: var(--taille-lg);
+    color: #e6e6e6;
   }
 
   .entete-equipe__photo {

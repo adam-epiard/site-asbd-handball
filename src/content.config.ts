@@ -99,6 +99,8 @@ const equipes = defineCollection({
       niveau: z.string().min(1).optional(),
       /** Années de naissance, pour les jeunes (ex. 2016-17-18). */
       naissances: z.string().min(1).optional(),
+      /** Quelques phrases sur l'équipe, sous son nom. Vide : rien ne s'affiche. */
+      presentation: z.string().min(1).optional(),
       photo: z
         .object({
           src: image(),

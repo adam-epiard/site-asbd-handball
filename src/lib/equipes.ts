@@ -30,10 +30,12 @@ export function libelleCategorie(equipe: Equipe): string {
 
 /** Petite ligne d'information : niveau ou années de naissance. */
 export function infoEquipe(equipe: Equipe): string | undefined {
-  const { niveau, naissances } = equipe.data;
-  if (niveau && naissances) return `${niveau} · nés en ${naissances}`;
+  const { niveau, naissances, categorie } = equipe.data;
+  // « Nées » pour les équipes féminines ; « Nés » pour les masculines et les mixtes.
+  const nes = categorie === 'feminine' ? 'nées' : 'nés';
+  if (niveau && naissances) return `${niveau} · ${nes} en ${naissances}`;
   if (niveau) return niveau;
-  if (naissances) return `Nés en ${naissances}`;
+  if (naissances) return `${nes.charAt(0).toUpperCase()}${nes.slice(1)} en ${naissances}`;
   return undefined;
 }
 
