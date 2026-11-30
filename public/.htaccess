@@ -25,6 +25,13 @@ RedirectMatch 301 ^/mention-legal/?$ /mentions-legales/
 # Cache navigateur : les fichiers de /_astro/ ont un nom unique à chaque build.
 # Les autres fichiers (HTML, favicon...) gardent un nom fixe : pas de cache long.
 <IfModule mod_headers.c>
+  # Sécurité : pas de devinette du type de fichier, pas d'affichage du site
+  # dans le cadre d'un autre site, adresse d'origine réduite au domaine.
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
   <If "%{REQUEST_URI} =~ m#^/_astro/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </If>

@@ -3,12 +3,14 @@
  * Gabarit commun à toutes les pages : balises meta, en-tête, pied de page.
  * Chaque page fournit un titre et une description uniques (référencement).
  */
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BandeauPartenaires from '../components/BandeauPartenaires.astro';
 import { site } from '../config/site';
+import imagePartage from '../assets/partage.jpg';
+import logo from '../assets/logo-asbd.png';
 
 interface Props {
   /** Titre de la page, sans le nom du club (ajouté automatiquement). */
@@ -26,6 +28,12 @@ const { titre, description = site.description, bandeauPartenaires = true, noinde
 const titreComplet = Astro.url.pathname === '/' ? `${site.nom} : ${titre}` : `${titre} | ${site.nom}`;
 const canonique = new URL(Astro.url.pathname, Astro.site);
 // Date du build, visible dans le code source : pratique pour vérifier qu'un déploiement est passé.
+// Image affichée quand une page est partagée (Facebook, e-mail, messageries).
+const partage = await getImage({ src: imagePartage, width: 1200, height: 630, format: 'jpg' });
+const urlPartage = new URL(partage.src, Astro.site);
+// Icône d'écran d'accueil sur iPhone (le favicon SVG n'y est pas pris en charge).
+const iconeApple = await getImage({ src: logo, width: 180, height: 180, format: 'png' });
+
 const construitLe = new Date().toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short', timeZone: 'Europe/Paris' });
 ---
 
@@ -45,11 +53,18 @@ const construitLe = new Date().toLocaleString('fr-FR', { dateStyle: 'short', tim
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonique} />
+    <meta property="og:image" content={urlPartage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`Logo de l'${site.nom}`} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <Font cssVariable="--font-titre" preload />
     <Font cssVariable="--font-texte" preload={[{ style: 'normal' }]} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={iconeApple.src} />
+    <slot name="head" />
     <meta name="theme-color" content="#e10600" />
     <script is:inline>document.documentElement.classList.add('js');</script>
     <Fragment set:html={`<!-- Construit le ${construitLe} -->`} />

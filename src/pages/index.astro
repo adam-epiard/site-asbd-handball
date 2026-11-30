@@ -12,12 +12,35 @@ import MatchsSemaine from '../components/matchs/MatchsSemaine.astro';
 import GrilleEquipes from '../components/GrilleEquipes.astro';
 import { getEquipes } from '../lib/equipes';
 import { site } from '../config/site';
+import { getImage } from 'astro:assets';
+import logoClub from '../assets/logo-asbd.png';
 
 const equipes = await getEquipes();
 const video = site.videoAccueil;
+
+const logoFiche = await getImage({ src: logoClub, width: 512, height: 512, format: 'png' });
+// Fiche du club lue par les moteurs de recherche (nom, adresse, réseaux).
+const ficheClub = {
+  '@context': 'https://schema.org',
+  '@type': 'SportsClub',
+  name: site.nom,
+  sport: 'Handball',
+  url: Astro.site?.href,
+  logo: new URL(logoFiche.src, Astro.site).href,
+  email: site.email || undefined,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.adresse.rue,
+    postalCode: site.adresse.codePostal,
+    addressLocality: site.adresse.ville,
+    addressCountry: 'FR',
+  },
+  sameAs: [site.reseaux.facebook, site.reseaux.instagram],
+};
 ---
 
 <BaseLayout titre="Club de handball de La Bruffière">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ficheClub)} />
   <Bandeau
     titre="Le club de handball de La Bruffière"
     intro="Des équipes filles et garçons, du baby hand aux seniors."

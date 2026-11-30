@@ -2,3 +2,5 @@
 # du formulaire) portent la balise <meta name="robots" content="noindex">.
 User-agent: *
 Allow: /
+
+Sitemap: https://labruffierehandball.com/sitemap.xml

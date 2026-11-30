@@ -2,6 +2,7 @@
 /**
  * La Gazette : les PDF déposés dans public/gazette/ (« AAAA-MM Titre.pdf »),
  * le plus récent en avant, puis les anciens numéros. Mode d'emploi : README.
+ * Sans aucun numéro, la page n'est ni indexée ni dans le sitemap (elle est aussi absente du menu).
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnteteRubrique from '../components/ui/EnteteRubrique.astro';
@@ -14,6 +15,7 @@ const [dernier, ...anciens] = listerNumeros();
 <BaseLayout
   titre="La Gazette"
   description="La Gazette de l'ASBD Vendée Handball : les nouvelles du club de handball de La Bruffière, numéro après numéro."
+  noindex={!dernier}
 >
   <EnteteRubrique titre="La Gazette" intro="Les nouvelles du club, numéro après numéro." />
 
