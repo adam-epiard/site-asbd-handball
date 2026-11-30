@@ -1,1 +1,106 @@
-[]
+[
+  {
+    "id": "manuel-richard",
+    "nom": "Manuel Richard",
+    "role": "Président · Référent technique",
+    "groupe": "bureau",
+    "photo": "../assets/membres/manuel-richard.jpg",
+    "ordre": 10
+  },
+  {
+    "id": "emie-barreau",
+    "nom": "Emie Barreau",
+    "role": "Vice-présidente · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/emie-barreau.jpg",
+    "ordre": 20
+  },
+  {
+    "id": "angelique-morin",
+    "nom": "Angélique Morin",
+    "role": "Secrétaire · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/angelique-morin.jpg",
+    "ordre": 30
+  },
+  {
+    "id": "ketty-fortineau",
+    "nom": "Ketty Fortineau",
+    "role": "Trésorière · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/ketty-fortineau.jpg",
+    "ordre": 40
+  },
+  {
+    "id": "laurine-chiron",
+    "nom": "Laurine Chiron",
+    "role": "Trésorière · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/laurine-chiron.jpg",
+    "ordre": 50
+  },
+  {
+    "id": "aurelie-bonnet",
+    "nom": "Aurélie Bonnet",
+    "role": "Jeunes · Médiation",
+    "groupe": "bureau",
+    "photo": "../assets/membres/aurelie-bonnet.jpg",
+    "ordre": 60
+  },
+  {
+    "id": "antoine-chaigneau",
+    "nom": "Antoine Chaigneau",
+    "role": "Partenaires · Équipements · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/antoine-chaigneau.jpg",
+    "ordre": 70
+  },
+  {
+    "id": "capucine-nerriere",
+    "nom": "Capucine Nerrière",
+    "role": "Communication · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/capucine-nerriere.jpg",
+    "ordre": 80
+  },
+  {
+    "id": "adam-epiard",
+    "nom": "Adam Epiard",
+    "role": "Partenaires · Communication · Événements · Équipements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/adam-epiard.jpg",
+    "ordre": 90
+  },
+  {
+    "id": "kevan-chevallier",
+    "nom": "Kevan Chevallier",
+    "role": "Communication",
+    "groupe": "bureau",
+    "photo": "../assets/membres/kevan-chevallier.jpg",
+    "ordre": 100
+  },
+  {
+    "id": "jean-francois-napolitano",
+    "nom": "Jean-François Napolitano",
+    "role": "Arbitrage",
+    "groupe": "bureau",
+    "photo": "../assets/membres/jean-francois-napolitano.jpg",
+    "ordre": 110
+  },
+  {
+    "id": "marylise-david",
+    "nom": "Marylise David",
+    "role": "Jeunes · Événements",
+    "groupe": "bureau",
+    "photo": "../assets/membres/marylise-david.jpg",
+    "ordre": 120
+  },
+  {
+    "id": "maximilien-mauguin",
+    "nom": "Maximilien Mauguin",
+    "role": "Partenaires",
+    "groupe": "bureau",
+    "photo": "../assets/membres/maximilien-mauguin.jpg",
+    "ordre": 130
+  }
+]

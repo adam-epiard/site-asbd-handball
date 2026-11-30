@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnteteRubrique from '../components/ui/EnteteRubrique.astro';
 
@@ -12,9 +13,9 @@ const groupes = [
 
 <BaseLayout
   titre="Membres"
-  description="Le bureau et les commissions de l'ASBD Vendée Handball, les bénévoles qui font vivre le club de La Bruffière."
+  description="Le bureau de l'ASBD Vendée Handball : les bénévoles qui font vivre le club de La Bruffière."
 >
-  <EnteteRubrique titre="Les bénévoles du club" intro="Le bureau et les commissions qui font vivre l'ASBD au quotidien." />
+  <EnteteRubrique titre="Les bénévoles du club" intro="Les membres du bureau qui font vivre l'ASBD au quotidien." />
   <section class="section conteneur">
     {
       groupes.map((groupe) => (
@@ -22,7 +23,10 @@ const groupes = [
           <h2>{groupe.titre}</h2>
           <ul class="membres">
             {groupe.membres.map((m) => (
-              <li class="membre">
+              <li class={m.data.photo ? 'membre membre--photo' : 'membre'}>
+                {m.data.photo && (
+                  <Image src={m.data.photo} alt="" widths={[80, 160]} sizes="5rem" class="membre__photo" />
+                )}
                 <span class="membre__nom">{m.data.nom}</span>
                 {m.data.role && <span class="membre__role">{m.data.role}</span>}
               </li>
@@ -41,7 +45,7 @@ const groupes = [
 
   .membres {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     gap: var(--espace-4);
     padding: 0;
     list-style: none;
@@ -56,6 +60,25 @@ const groupes = [
     border: var(--trait);
     border-left: 4px solid var(--rouge);
     border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+  }
+
+  /* Avec photo : portrait rond centré, nom et rôle en dessous. */
+  .membre--photo {
+    align-items: center;
+    padding: var(--espace-5) var(--espace-2);
+    text-align: center;
+    background: var(--gris-salle);
+    border: 0;
+    border-radius: var(--rayon);
+  }
+
+  .membre__photo {
+    width: 5rem;
+    height: 5rem;
+    margin-bottom: var(--espace-2);
+    border-radius: 50%;
+    border: 3px solid var(--rouge);
+    object-fit: cover;
   }
 
   .membre__nom {

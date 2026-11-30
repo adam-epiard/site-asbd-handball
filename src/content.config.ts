@@ -167,12 +167,15 @@ const pages = defineCollection({
 /** Bureau et commissions du club. */
 const membres = defineCollection({
   loader: file('src/content/membres.json'),
-  schema: z.object({
-    nom: z.string().min(1),
-    role: z.string().min(1).optional(),
-    groupe: z.enum(['bureau', 'commissions']),
-    ordre: z.number().int().default(100),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      nom: z.string().min(1),
+      role: z.string().min(1).optional(),
+      /** Portrait ; absent = carte sans photo. */
+      photo: image().optional(),
+      groupe: z.enum(['bureau', 'commissions']),
+      ordre: z.number().int().default(100),
+    }),
 });
 
 /** Partenaires du club. Sans logo, le nom s'affiche. */
