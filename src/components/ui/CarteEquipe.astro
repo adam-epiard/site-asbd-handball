@@ -16,8 +16,24 @@ interface Props {
 
 const { equipe } = Astro.props;
 const { nom, photo, categorie } = equipe.data;
-const cadrage = photo?.cadrage;
-const styleCadrage = cadrage ? `--zoom: ${cadrage.zoom}; --cx: ${cadrage.x}%; --cy: ${cadrage.y}%` : undefined;
+
+// Cadrage : on décale la photo pour amener le centre du groupe au milieu de la carte (4:3),
+// puis on zoome. Le décalage est limité pour ne jamais montrer de bord vide.
+const RATIO_CARTE = 4 / 3;
+const styleCadrage = (() => {
+  const c = photo?.cadrage;
+  if (!photo || !c) return undefined;
+  const ratio = photo.src.width / photo.src.height;
+  // Part de la photo visible en largeur et en hauteur une fois recadrée en 4:3 (object-fit: cover).
+  const visibleX = ratio > RATIO_CARTE ? RATIO_CARTE / ratio : 1;
+  const visibleY = ratio > RATIO_CARTE ? 1 : ratio / RATIO_CARTE;
+  const marge = 0.5 - 0.5 / c.zoom;
+  const decalage = (centre: number, visible: number) => {
+    const affiche = 0.5 + (centre / 100 - 0.5) / visible;
+    return Math.max(-marge, Math.min(marge, 0.5 - affiche)) * 100;
+  };
+  return `--zoom: ${c.zoom}; --tx: ${decalage(c.x, visibleX).toFixed(2)}%; --ty: ${decalage(c.y, visibleY).toFixed(2)}%`;
+})();
 ---
 
 <a class={`carte-equipe carte-equipe--${categorie}`} href={lienEquipe(equipe)}>
@@ -63,9 +79,7 @@ const styleCadrage = cadrage ? `--zoom: ${cadrage.zoom}; --cx: ${cadrage.x}%; --
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
-    object-position: var(--cx, 50%) var(--cy, 50%);
-    transform: scale(var(--zoom, 1));
-    transform-origin: var(--cx, 50%) var(--cy, 50%);
+    transform: scale(var(--zoom, 1)) translate(var(--tx, 0%), var(--ty, 0%));
     transition: transform 250ms var(--courbe);
   }
 
@@ -116,7 +130,7 @@ const styleCadrage = cadrage ? `--zoom: ${cadrage.zoom}; --cx: ${cadrage.x}%; --
 
   .carte-equipe:hover .carte-equipe__photo:not(.carte-equipe__photo--vide),
   .carte-equipe:focus-visible .carte-equipe__photo:not(.carte-equipe__photo--vide) {
-    transform: scale(calc(var(--zoom, 1) * 1.06));
+    transform: scale(calc(var(--zoom, 1) * 1.06)) translate(var(--tx, 0%), var(--ty, 0%));
   }
 
   .carte-equipe:hover .carte-equipe__nom {

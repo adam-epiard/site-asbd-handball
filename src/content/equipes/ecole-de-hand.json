@@ -7,7 +7,7 @@
   "photo": {
     "src": "../../assets/equipes/ecole-de-hand.jpg",
     "alt": "Les enfants de l'école de hand de l'ASBD en maillots rouges, ballons en main, devant un but",
-    "cadrage": { "zoom": 1.45, "x": 44, "y": 66 }
+    "cadrage": { "zoom": 1.45, "x": 44, "y": 58 }
   },
   "entrainements": [
     {
