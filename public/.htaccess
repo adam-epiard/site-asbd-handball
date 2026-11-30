@@ -8,7 +8,8 @@ Options -Indexes
 
 # Redirections des anciennes adresses WordPress (301 = définitive)
 RedirectMatch 301 ^/evenements/?$ /
-RedirectMatch 301 ^/album-photo/?$ /galerie/
+RedirectMatch 301 ^/album-photo/?$ /
+RedirectMatch 301 ^/galerie/?$ /gazette/
 RedirectMatch 301 ^/licences-2025-26/?$ /licences/
 RedirectMatch 301 ^/u10-mixte/?$ /entrainement/
 RedirectMatch 301 ^/equipe-masculine/u19-m/?$ /equipe-masculine/

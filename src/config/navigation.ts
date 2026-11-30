@@ -17,7 +17,7 @@ export const menu: LienMenu[] = [
       { label: 'Histoire', href: '/histoire/' },
       { label: 'Membres', href: '/membres/' },
       { label: 'Nos partenaires', href: '/nos-partenaires/' },
-      { label: 'Galerie', href: '/galerie/' },
+      { label: 'La Gazette', href: '/gazette/' },
       { label: 'Boutique', href: '/boutique/' },
     ],
   },

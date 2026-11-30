@@ -48,7 +48,8 @@ src/
   styles/global.css   styles de base des éléments HTML
   components/matchs/  blocs matchs : carte, liste, classement, matchs de la semaine
 public/               copié tel quel : .htaccess (redirections), robots.txt, favicon
-scripts/              synchronisation FFHB (ffhb-sync.mjs, ffhb/)
+  gazette/            les PDF de la gazette (« AAAA-MM Titre.pdf »)
+scripts/              synchronisation FFHB (ffhb-sync.mjs, ffhb/), aperçus de la gazette
 tests/                tests (node --test) et pages FFHB d'exemple
 .github/workflows/    déploiement automatique (et synchronisation programmée)
 ```
@@ -197,6 +198,21 @@ Chaque page interne a un en-tête noir avec le motif du terrain. Pour y mettre u
 ```
 
 Le texte alternatif (`alt`) est obligatoire. Un voile sombre assure la lisibilité du titre. Sans entrée, l'en-tête garde le motif du terrain.
+
+## Publier un numéro de la gazette
+
+La page `/gazette/` se construit toute seule à partir des PDF du dossier `public/gazette/`.
+
+1. Exporter la gazette depuis Canva en **PDF standard** (plus léger que « PDF pour impression »).
+2. La nommer `AAAA-MM Titre.pdf`, par exemple `2026-12 Gazette de décembre.pdf`. L'année et le mois donnent la date et l'ordre, le reste donne le titre affiché.
+3. La déposer dans `public/gazette/` : sur github.com, **Add file > Upload files** dans ce dossier, ou par un commit. Puis pousser sur `main` : le site se met à jour.
+4. Lien à mettre dans le mail : `https://labruffierehandball.com/gazette/`, ou `https://labruffierehandball.com/gazette/#2026-12` pour pointer vers un numéro précis (`#2026-12-2` pour un deuxième numéro du même mois).
+5. Retirer un numéro : supprimer son PDF du dossier et pousser.
+
+- **Un nom qui ne commence pas par `AAAA-MM` fait échouer le build**, avec le nom du fichier en cause : le site en ligne ne change pas tant que le nom n'est pas corrigé.
+- L'aperçu (la première page) est fabriqué au déploiement (`npm run gazette:apercus`, avec `pdftoppm`) et n'est pas commité. En local sans `pdftoppm`, la vignette s'affiche sans image : c'est normal.
+- « La Gazette » n'apparaît dans le menu qu'à partir du premier numéro.
+- **Le dépôt est public** : un PDF commité reste dans l'historique Git même après suppression. N'y mettre que des versions finales, faites pour être publiques.
 
 ## Revenir en arrière
 

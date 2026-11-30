@@ -7,9 +7,13 @@
  */
 import { Image } from 'astro:assets';
 import { site } from '../config/site';
-import { menu } from '../config/navigation';
+import { menu as menuComplet } from '../config/navigation';
+import { filtrerMenu } from '../lib/gazette';
+import { listerNumeros } from '../lib/gazette-fichiers';
 import logo from '../assets/logo-asbd.png';
 
+// « La Gazette » n'apparaît qu'à partir du premier numéro.
+const menu = filtrerMenu(menuComplet, listerNumeros().length > 0);
 const cheminActuel = Astro.url.pathname;
 const estActif = (href?: string) => href !== undefined && href === cheminActuel;
 ---
