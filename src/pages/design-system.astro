@@ -20,6 +20,10 @@ import ListeMatchs from '../components/matchs/ListeMatchs.astro';
 import Classement from '../components/matchs/Classement.astro';
 import { construire, dateParis, type LigneClassement } from '../lib/matchs';
 import { site } from '../config/site';
+import CarteGazette from '../components/ui/CarteGazette.astro';
+import { lireNumeros } from '../lib/gazette';
+
+const [exempleGazette] = lireNumeros(['2026-12 Gazette de décembre.pdf']);
 
 const video = site.videoAccueil;
 
@@ -283,6 +287,16 @@ const sommaire = [
     </div>
   </section>
 
+  <section class="section conteneur" aria-labelledby="gazette">
+    <TitreSection id="gazette" titre="Vignette de la gazette" intro="Un numéro de la gazette. En grand pour le dernier numéro, en vignette cliquable pour les anciens. Sans aperçu, un cadre gris avec le titre." />
+    <div class="exemples-gazette">
+      <CarteGazette numero={exempleGazette} grand />
+      <ul class="exemples-gazette__grille" role="list">
+        <li><CarteGazette numero={exempleGazette} /></li>
+      </ul>
+    </div>
+  </section>
+
   <section class="section conteneur" aria-labelledby="formes">
     <TitreSection id="formes" titre="Espacements et formes" intro="Les espacements suivent une échelle fixe, pour un rythme régulier d'une page à l'autre." />
     <ul class="espacements">
@@ -311,6 +325,18 @@ const sommaire = [
 </BaseLayout>
 
 <style>
+  .exemples-gazette {
+    display: grid;
+    gap: var(--espace-6);
+  }
+
+  .exemples-gazette__grille {
+    max-width: 14rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   .exemples-entete {
     display: grid;
     gap: var(--espace-5);

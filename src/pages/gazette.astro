@@ -1,0 +1,74 @@
+---
+/**
+ * La Gazette : les PDF déposés dans public/gazette/ (« AAAA-MM Titre.pdf »),
+ * le plus récent en avant, puis les anciens numéros. Mode d'emploi : README.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnteteRubrique from '../components/ui/EnteteRubrique.astro';
+import CarteGazette from '../components/ui/CarteGazette.astro';
+import { apercuDe, listerNumeros } from '../lib/gazette-fichiers';
+
+const [dernier, ...anciens] = listerNumeros();
+---
+
+<BaseLayout
+  titre="La Gazette"
+  description="La Gazette de l'ASBD Vendée Handball : les nouvelles du club de handball de La Bruffière, numéro après numéro."
+>
+  <EnteteRubrique titre="La Gazette" intro="Les nouvelles du club, numéro après numéro." />
+
+  {
+    dernier && (
+      <section class="section conteneur" aria-labelledby="dernier-numero">
+        <h2 id="dernier-numero" class="gazette__titre-section">Dernier numéro</h2>
+        <CarteGazette numero={dernier} apercu={apercuDe(dernier)} grand />
+      </section>
+    )
+  }
+
+  {
+    anciens.length > 0 && (
+      <section class="section section--alterne" aria-labelledby="anciens-numeros">
+        <div class="conteneur">
+          <h2 id="anciens-numeros" class="gazette__titre-section">Anciens numéros</h2>
+          <ul class="gazette__grille" role="list">
+            {anciens.map((numero) => (
+              <li>
+                <CarteGazette numero={numero} apercu={apercuDe(numero)} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .gazette__titre-section {
+    margin: 0 0 var(--espace-5);
+  }
+
+  .gazette__grille {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espace-4);
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40rem) {
+    .gazette__grille {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .gazette__grille {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--espace-5);
+    }
+  }
+</style>

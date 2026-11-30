@@ -15,6 +15,12 @@ interface Props {
   type?: 'button' | 'submit' | 'reset';
   /** Lien vers un autre site (HelloAsso, FFHB...) : ouvre dans le même onglet. */
   externe?: boolean;
+  /** Ouvre le lien dans un nouvel onglet, signalé aux lecteurs d'écran (avec `label`). */
+  nouvelOnglet?: boolean;
+  /** Texte du bouton, pour l'annonce « (nouvel onglet) ». */
+  label?: string;
+  /** Lien de téléchargement (attribut download). */
+  telecharger?: boolean;
   disabled?: boolean;
   class?: string;
 }
@@ -24,6 +30,9 @@ const {
   variante = 'primaire',
   type = 'button',
   externe = false,
+  nouvelOnglet = false,
+  label,
+  telecharger = false,
   disabled = false,
   class: classe,
 } = Astro.props;
@@ -33,7 +42,14 @@ const classes = ['bouton', `bouton--${variante}`, classe];
 
 {
   href ? (
-    <a class:list={classes} href={href} rel={externe ? 'noopener' : undefined}>
+    <a
+      class:list={classes}
+      href={href}
+      rel={externe || nouvelOnglet ? 'noopener' : undefined}
+      target={nouvelOnglet ? '_blank' : undefined}
+      aria-label={nouvelOnglet && label ? `${label} (nouvel onglet)` : undefined}
+      download={telecharger ? '' : undefined}
+    >
       <slot />
     </a>
   ) : (
