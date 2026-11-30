@@ -45,11 +45,10 @@ export const site: ReglagesSite = {
       'https://www.facebook.com/people/Asbd-Vend%C3%A9e-Hand-Ball/pfbid0Q1DxofbGEgVwNjmKSqS9Ap7jbHRiqKEKjpr9yhYtLiwnRSnGTWBv6Vr2CqrYupGdl/',
   },
   /**
-   * true tant que le site n'est en ligne que sur le sous-domaine de test :
-   * les moteurs de recherche ne l'indexent pas.
-   * À passer à false le jour de la bascule (voir README).
+   * true = les moteurs de recherche n'indexent pas le site (sous-domaine de test).
+   * false depuis la mise en production sur labruffierehandball.com.
    */
-  noindex: true,
+  noindex: false,
   // Vidéo du club (IMG_2390 + 10 premières secondes de IMG_2391),
   // préparée comme indiqué dans le README.
   videoAccueil: {

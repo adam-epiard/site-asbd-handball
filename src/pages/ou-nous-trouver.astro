@@ -36,16 +36,32 @@ const lienMaps = `https://www.google.com/maps/search/?api=1&query=${requete}`;
       secours={{ href: lienMaps, label: 'Ouvrir dans Google Maps' }}
       hauteurMin="26rem"
     >
-      <iframe
-        src={`https://maps.google.com/maps?q=${requete}&t=m&z=14&output=embed`}
-        title={`Plan d'accès : ${adresseComplete}`}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        style="height: 26rem"></iframe>
+      {/* RGPD : rien n'est demandé à Google avant le clic du visiteur. */}
+      <div class="carte" data-carte data-src={`https://maps.google.com/maps?q=${requete}&t=m&z=14&output=embed`} data-titre={`Plan d'accès : ${adresseComplete}`}>
+        <p class="carte__texte">La carte est fournie par Google Maps. Elle ne se charge que si vous le demandez.</p>
+        <button type="button" class="carte__bouton" data-afficher-carte hidden>Afficher la carte</button>
+      </div>
     </CadreExterne>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  for (const carte of document.querySelectorAll<HTMLElement>('[data-carte]')) {
+    const bouton = carte.querySelector<HTMLButtonElement>('[data-afficher-carte]');
+    if (!bouton) continue;
+    bouton.hidden = false;
+    bouton.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = carte.dataset.src ?? '';
+      iframe.title = carte.dataset.titre ?? "Plan d'accès";
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.style.height = '26rem';
+      carte.replaceWith(iframe);
+      iframe.focus();
+    });
+  }
+</script>
 
 <style>
   .lieu {
@@ -77,5 +93,39 @@ const lienMaps = `https://www.google.com/maps/search/?api=1&query=${requete}`;
     padding: 0;
     display: grid;
     gap: var(--espace-2);
+  }
+
+  .carte {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--espace-4);
+    min-height: 26rem;
+    padding: var(--espace-5);
+    text-align: center;
+    background: var(--gris-salle);
+  }
+
+  .carte__texte {
+    margin: 0;
+    max-width: 26rem;
+    color: var(--texte-doux);
+  }
+
+  .carte__bouton {
+    min-height: var(--cible-tactile);
+    padding: var(--espace-2) var(--espace-5);
+    border: 2px solid var(--noir);
+    border-radius: var(--rayon-bouton);
+    background: var(--noir);
+    color: var(--blanc);
+    font: inherit;
+    font-weight: var(--graisse-gras);
+    cursor: pointer;
+  }
+
+  .carte__bouton:hover {
+    background: var(--rouge-fonce);
+    border-color: var(--rouge-fonce);
   }
 </style>
