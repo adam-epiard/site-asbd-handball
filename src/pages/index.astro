@@ -116,7 +116,7 @@ const ficheClub = {
                     {m.equipe.nom}
                     {m.competition && <span class="diapo__competition"> · {texteLisible(m.competition)}</span>}
                   </p>
-                  <p class="diapo__duel">
+                  <p class:list={['diapo__duel', { 'diapo__duel--long': Math.max(nomEquipe(m.domicile).length, nomEquipe(m.exterieur).length) > 22 }]}>
                     <span class:list={{ diapo__club: m.domicile.club }}>{nomEquipe(m.domicile)}</span>
                     <span class="diapo__contre">contre</span>
                     <span class:list={{ diapo__club: m.exterieur.club }}>{nomEquipe(m.exterieur)}</span>
@@ -435,12 +435,19 @@ const ficheClub = {
     outline-offset: 2px;
   }
 
+  /* Tous les matchs occupent la même case : la carte prend la hauteur du plus long
+     et ne change pas de taille d'un match à l'autre (rien ne saute dans la page). */
+  .prochains__diapos {
+    display: grid;
+  }
+
   .diapo {
-    display: none;
+    grid-area: 1 / 1;
+    visibility: hidden;
   }
 
   .diapo--active {
-    display: block;
+    visibility: visible;
   }
 
   .diapo__equipe {
@@ -464,6 +471,11 @@ const ficheClub = {
     line-height: 0.95;
     text-transform: uppercase;
     color: var(--blanc);
+  }
+
+  /* Nom d'adversaire très long : un cran plus petit, pour rester sur 2 ou 3 lignes. */
+  .diapo__duel--long {
+    font-size: clamp(1.625rem, 1.1rem + 1.8vw, 2.25rem);
   }
 
   .diapo__club {
