@@ -5,7 +5,7 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnteteRubrique from '../components/ui/EnteteRubrique.astro';
-import { getEquipes, libelleCategorie, libelleJour, lienEquipe, rangJour } from '../lib/equipes';
+import { getEquipes, infoEquipe, libelleCategorie, libelleJour, lienEquipe, rangJour } from '../lib/equipes';
 import { minutesDebut } from '../lib/pages-outils';
 import { site } from '../config/site';
 
@@ -40,105 +40,62 @@ const jours = [...parJour.keys()].sort((a, b) => rangJour(a) - rangJour(b));
     intro={`Tous les entraînements ont lieu à la salle de La Bruffière, ${site.adresse.rue}.`}
     lien={{ href: '/ou-nous-trouver/', label: "Plan d'accès" }}
   />
-  <section class="section conteneur">
-    <div class="tableau-defilant">
-      <table class="tableau">
-        <caption class="visuellement-cache">Horaires d'entraînement par équipe</caption>
-        <thead>
-          <tr>
-            <th scope="col">Équipe</th>
-            <th scope="col">Années de naissance</th>
-            <th scope="col">Jour et horaire</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            equipes.map((equipe) => (
-              <tr>
-                <th scope="row">
+  <section class="section conteneur" aria-labelledby="par-jour">
+    <h2 id="par-jour">Semaine type</h2>
+    <ul class="legende" aria-label="Légende des catégories">
+      <li class="legende__item legende__item--feminine">Féminine</li>
+      <li class="legende__item legende__item--masculine">Masculine</li>
+      <li class="legende__item legende__item--mixte">Mixte</li>
+    </ul>
+    <div class="semaine" style={`--colonnes: ${jours.length}`}>
+      {
+        jours.map((jour) => (
+          <div class="semaine__jour">
+            <h3>{libelleJour(jour)}</h3>
+            <ul>
+              {parJour.get(jour)?.map(({ equipe, horaire }) => (
+                <li class={`creneau-bloc creneau-bloc--${equipe.data.categorie}`}>
+                  <span class="semaine__horaire">{horaire}</span>
                   <a href={lienEquipe(equipe)}>{equipe.data.nom}</a>
-                </th>
-                <td>{equipe.data.naissances}</td>
-                <td>
-                  {equipe.data.entrainements.map((e) => (
-                    <span class="creneau">
-                      {libelleJour(e.jour)} {e.horaire}
-                    </span>
-                  ))}
-                </td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+                  <span class="semaine__categorie">{libelleCategorie(equipe)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </div>
   </section>
 
-  <section class="section section--alterne" aria-labelledby="par-jour">
+  <section class="section section--alterne" aria-labelledby="par-equipe">
     <div class="conteneur">
-      <h2 id="par-jour">Semaine type</h2>
-      <ul class="legende" aria-label="Légende des catégories">
-        <li class="legende__item legende__item--feminine">Féminine</li>
-        <li class="legende__item legende__item--masculine">Masculine</li>
-        <li class="legende__item legende__item--mixte">Mixte</li>
-      </ul>
-      <div class="semaine" style={`--colonnes: ${jours.length}`}>
+      <h2 id="par-equipe">Par équipe</h2>
+      <ul class="equipes">
         {
-          jours.map((jour) => (
-            <div class="semaine__jour">
-              <h3>{libelleJour(jour)}</h3>
-              <ul>
-                {parJour.get(jour)?.map(({ equipe, horaire }) => (
-                  <li class={`creneau-bloc creneau-bloc--${equipe.data.categorie}`}>
-                    <span class="semaine__horaire">{horaire}</span>
-                    <a href={lienEquipe(equipe)}>{equipe.data.nom}</a>
-                    <span class="semaine__categorie">{libelleCategorie(equipe)}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
+          equipes.map((equipe) => {
+            const info = infoEquipe(equipe);
+            return (
+              <li class={`carte-equipe carte-equipe--${equipe.data.categorie}`}>
+                <a class="carte-equipe__nom" href={lienEquipe(equipe)}>{equipe.data.nom}</a>
+                <span class="carte-equipe__info">{info ?? libelleCategorie(equipe)}</span>
+                <ul class="carte-equipe__creneaux">
+                  {equipe.data.entrainements.map((e) => (
+                    <li>
+                      <span>{libelleJour(e.jour)}</span>
+                      <strong>{e.horaire}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })
         }
-      </div>
+      </ul>
     </div>
   </section>
 </BaseLayout>
 
 <style>
-  .tableau-defilant {
-    overflow-x: auto;
-  }
-
-  .tableau {
-    width: 100%;
-    min-width: 34rem;
-    border-collapse: collapse;
-  }
-
-  .tableau th,
-  .tableau td {
-    padding: var(--espace-3) var(--espace-4) var(--espace-3) 0;
-    text-align: left;
-    vertical-align: top;
-    border-bottom: var(--trait);
-  }
-
-  .tableau thead th {
-    font-size: var(--taille-sm);
-    color: var(--texte-doux);
-    font-weight: var(--graisse-moyen);
-  }
-
-  .tableau tbody th a {
-    color: var(--noir);
-    font-weight: var(--graisse-gras);
-  }
-
-  .creneau {
-    display: block;
-    font-variant-numeric: tabular-nums;
-  }
-
   .legende {
     display: flex;
     flex-wrap: wrap;
@@ -194,7 +151,7 @@ const jours = [...parJour.keys()].sort((a, b) => rangJour(a) - rangJour(b));
     display: flex;
     flex-direction: column;
     padding: var(--espace-3);
-    background: var(--blanc);
+    background: var(--gris-salle);
     border-left: 4px solid var(--ligne);
     border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
   }
@@ -222,5 +179,62 @@ const jours = [...parJour.keys()].sort((a, b) => rangJour(a) - rangJour(b));
   .semaine__categorie {
     font-size: var(--taille-sm);
     color: var(--texte-doux);
+  }
+
+  .equipes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+    gap: var(--espace-4);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    max-width: none;
+  }
+
+  .carte-equipe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-1);
+    padding: var(--espace-5);
+    background: var(--blanc);
+    border-top: 4px solid var(--ligne);
+    border-radius: 0 0 var(--rayon) var(--rayon);
+  }
+
+  .carte-equipe--feminine {
+    border-top-color: var(--rouge);
+  }
+
+  .carte-equipe--masculine {
+    border-top-color: var(--noir);
+  }
+
+  .carte-equipe__nom {
+    font-family: var(--police-titre);
+    font-size: 1.75rem;
+    font-weight: var(--graisse-titre);
+    line-height: var(--interligne-titre);
+    color: var(--noir);
+  }
+
+  .carte-equipe__info {
+    font-size: var(--taille-sm);
+    color: var(--texte-doux);
+  }
+
+  .carte-equipe__creneaux {
+    margin: var(--espace-3) 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: var(--trait);
+  }
+
+  .carte-equipe__creneaux li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-3);
+    padding: var(--espace-2) 0;
+    border-bottom: var(--trait);
+    font-variant-numeric: tabular-nums;
   }
 </style>
