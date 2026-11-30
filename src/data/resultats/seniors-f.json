@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-30T17:38:13.070Z",
+  "majLe": "2026-11-30T19:44:06.379Z",
   "poules": [
     {
       "id": "193573",
@@ -185,6 +185,19 @@
         },
         {
           "place": 7,
+          "equipe": "AS BRUFFIERE",
+          "club": true,
+          "points": 10,
+          "joues": 6,
+          "gagnes": 2,
+          "nuls": 0,
+          "perdus": 4,
+          "butsPour": 116,
+          "butsContre": 156,
+          "difference": -40
+        },
+        {
+          "place": 8,
           "equipe": "ASC LA MONTAGNE",
           "club": false,
           "points": 10,
@@ -197,7 +210,7 @@
           "difference": -11
         },
         {
-          "place": 8,
+          "place": 9,
           "equipe": "CHANTONNAY VHB",
           "club": false,
           "points": 9,
@@ -210,30 +223,17 @@
           "difference": -23
         },
         {
-          "place": 9,
-          "equipe": "AS BRUFFIERE",
-          "club": true,
-          "points": 9,
-          "joues": 5,
-          "gagnes": 2,
-          "nuls": 0,
-          "perdus": 3,
-          "butsPour": 94,
-          "butsContre": 130,
-          "difference": -36
-        },
-        {
           "place": 10,
           "equipe": "FERRIERE*VICOMTAIS",
           "club": false,
-          "points": 5,
-          "joues": 5,
-          "gagnes": 0,
+          "points": 8,
+          "joues": 6,
+          "gagnes": 1,
           "nuls": 0,
           "perdus": 5,
-          "butsPour": 86,
-          "butsContre": 119,
-          "difference": -33
+          "butsPour": 112,
+          "butsContre": 141,
+          "difference": -29
         }
       ],
       "journeesLues": [
