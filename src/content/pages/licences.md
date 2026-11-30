@@ -22,4 +22,4 @@ intro: 'La licence se fait en ligne, sur Gest''Hand, la plateforme de la Fédér
 7. Réglez la licence : espèces, chèque, carte bancaire, chèques vacances ou Pass'Sport. Pour un virement, le club vous envoie un lien de paiement HelloAsso.
 8. Le club et la Ligue vérifient le dossier, puis le valident.
 
-Le [modèle de certificat médical](https://www.ffhandball.fr/wp-content/uploads/2024/06/2024-25-Certificat-medical.pdf) est disponible sur le site de la FFHandball.
+Téléchargez le [modèle de certificat médical 2026-2027](/documents/certificat-medical-2026-2027.pdf) (PDF, 330 Ko) à faire remplir par votre médecin.
