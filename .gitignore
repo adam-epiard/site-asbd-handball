@@ -25,3 +25,6 @@ design/
 .playwright-mcp/
 .claude/
 reviews/
+
+# aperçus de la gazette, générés au build par npm run gazette:apercus
+src/assets/gazette/

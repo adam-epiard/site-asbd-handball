@@ -9,7 +9,8 @@
 #   (une coupe qui commence) et avertissement si aucune équipe du site ne les suit.
 #
 # Étapes : tests, récupération des matchs sur le site de la FFHB (enregistrés dans
-# src/data/resultats/ et commités sur main), vérification, build, puis publication
+# src/data/resultats/ et commités sur main), aperçus de la gazette (première page des PDF
+# de public/gazette/, rendue avec pdftoppm, non commitée), vérification, build, puis publication
 # de dist/ sur la branche « deploy », que l'hébergement OVH récupère via le webhook GitHub.
 #
 # Lors d'un passage programmé du week-end, le site n'est republié que si des données ont changé.
@@ -79,6 +80,12 @@ jobs:
       - name: Décider de la publication
         id: publier
         run: echo "oui=${{ github.event_name != 'schedule' || github.event.schedule == '41 3 * * *' || steps.donnees.outputs.change == 'true' }}" >> "$GITHUB_OUTPUT"
+
+      - name: Aperçus de la gazette
+        if: steps.publier.outputs.oui == 'true'
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils
+          npm run gazette:apercus
 
       - name: Vérifier TypeScript et le contenu
         if: steps.publier.outputs.oui == 'true'

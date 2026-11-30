@@ -14,6 +14,7 @@
     "preview": "astro preview",
     "sync": "node scripts/ffhb-sync.mjs",
     "ffhb:trouver": "node scripts/ffhb-trouver.mjs",
+    "gazette:apercus": "node scripts/gazette-apercus.mjs",
     "test": "node --test tests/*.test.mjs",
     "verify": "node --test tests/*.test.mjs && astro check && astro build"
   },
