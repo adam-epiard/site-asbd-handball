@@ -32,27 +32,30 @@ function libelleMois(annee: number, mois: number): string {
 /**
  * Numéros triés du plus récent au plus ancien ; dans un même mois, par ordre des noms.
  * Les fichiers qui ne sont pas des PDF sont ignorés. Un PDF mal nommé lève une erreur
- * (le build échoue, avec le nom du fichier).
+ * (le build échoue, avec le nom du fichier) ; avec `avertir`, il est ignoré et signalé.
  */
-export function lireNumeros(noms: string[]): Numero[] {
+export function lireNumeros(noms: string[], avertir?: (message: string) => void): Numero[] {
   const lus = noms
-    .map((nom) => nom.normalize('NFC'))
     .filter((nom) => /\.pdf$/i.test(nom))
-    .map((fichier) => {
-      const m = NOM.exec(fichier);
+    .flatMap((fichier) => {
+      // Titre et aperçu en NFC ; le lien garde les octets exacts du fichier
+      // (un nom venu d'un Mac peut être en NFD, et le serveur compare les octets).
+      const nfc = fichier.normalize('NFC');
+      const m = NOM.exec(nfc);
       if (!m) {
-        throw new Error(
-          `public/gazette/${fichier} : le nom doit commencer par AAAA-MM (ex. « 2026-12 Gazette de décembre.pdf »)`,
-        );
+        const message = `public/gazette/${fichier} : le nom doit commencer par AAAA-MM (ex. « 2026-12 Gazette de décembre.pdf »)`;
+        if (!avertir) throw new Error(message);
+        avertir(message);
+        return [];
       }
-      return {
+      return [{
         fichier,
-        base: fichier.replace(/\.pdf$/i, ''),
+        base: nfc.replace(/\.pdf$/i, ''),
         titre: m[3],
         mois: `${m[1]}-${m[2]}`,
         moisLabel: libelleMois(Number(m[1]), Number(m[2])),
         href: '/gazette/' + encodeURIComponent(fichier),
-      };
+      }];
     })
     .sort((a, b) => (a.mois === b.mois ? a.fichier.localeCompare(b.fichier, 'fr') : b.mois.localeCompare(a.mois)));
 

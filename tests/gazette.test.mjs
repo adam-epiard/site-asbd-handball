@@ -72,3 +72,20 @@ test('filtrerMenu retire la gazette seulement sans numéro', () => {
   assert.equal(filtrerMenu(menu, true)[0].enfants.length, 2);
   assert.equal(menu[0].enfants.length, 2);
 });
+
+test('lireNumeros garde le nom exact du fichier pour le lien (accents décomposés)', () => {
+  const brut = '2026-12 Gazette de décembre.pdf';
+  const [n] = lireNumeros([brut]);
+  assert.equal(n.fichier, brut);
+  assert.equal(n.href, '/gazette/' + encodeURIComponent(brut));
+  assert.equal(n.titre, 'Gazette de décembre');
+  assert.equal(n.base, '2026-12 Gazette de décembre');
+});
+
+test('lireNumeros avec avertir : ignore un nom invalide au lieu d’échouer', () => {
+  const messages = [];
+  const r = lireNumeros(['Gazette décembre.pdf', '2026-11 Novembre.pdf'], (m) => messages.push(m));
+  assert.deepEqual(r.map((n) => n.titre), ['Novembre']);
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /^public\/gazette\/Gazette décembre\.pdf : le nom doit commencer par AAAA-MM/);
+});

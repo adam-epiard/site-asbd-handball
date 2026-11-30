@@ -83,8 +83,10 @@ jobs:
 
       - name: Aperçus de la gazette
         if: steps.publier.outputs.oui == 'true'
+        # Un échec d'installation ne bloque pas la mise en ligne : vignettes sans image.
         run: |
-          sudo apt-get install -y --no-install-recommends poppler-utils
+          { sudo apt-get update -q && sudo apt-get install -y --no-install-recommends poppler-utils; } \
+            || echo "::warning::poppler-utils non installé : aperçus de la gazette non générés."
           npm run gazette:apercus
 
       - name: Vérifier TypeScript et le contenu

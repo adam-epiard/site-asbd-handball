@@ -209,7 +209,7 @@ La page `/gazette/` se construit toute seule à partir des PDF du dossier `publi
 4. Lien à mettre dans le mail : `https://labruffierehandball.com/gazette/`, ou `https://labruffierehandball.com/gazette/#2026-12` pour pointer vers un numéro précis (`#2026-12-2` pour un deuxième numéro du même mois).
 5. Retirer un numéro : supprimer son PDF du dossier et pousser.
 
-- **Un nom qui ne commence pas par `AAAA-MM` fait échouer le build**, avec le nom du fichier en cause : le site en ligne ne change pas tant que le nom n'est pas corrigé.
+- **Un nom qui ne commence pas par `AAAA-MM`** : en local, `npm run verify` échoue avec le nom du fichier en cause. Sur GitHub, le numéro est simplement absent de la page et l'Action affiche un avertissement (le reste du site, résultats compris, est publié normalement). Renommer le fichier pour qu'il apparaisse.
 - L'aperçu (la première page) est fabriqué au déploiement (`npm run gazette:apercus`, avec `pdftoppm`) et n'est pas commité. En local sans `pdftoppm`, la vignette s'affiche sans image : c'est normal.
 - « La Gazette » n'apparaît dans le menu qu'à partir du premier numéro.
 - **Le dépôt est public** : un PDF commité reste dans l'historique Git même après suppression. N'y mettre que des versions finales, faites pour être publiques.

@@ -7,4 +7,4 @@ declare module 'node:fs' {
   export function readdirSync(chemin: string): string[];
 }
 
-declare const process: { cwd(): string };
+declare const process: { cwd(): string; env: Record<string, string | undefined> };

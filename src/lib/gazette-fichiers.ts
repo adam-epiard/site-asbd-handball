@@ -14,6 +14,11 @@ export function listerNumeros(): Numero[] {
   } catch {
     return [];
   }
+  // Sur GitHub, un nom invalide ne bloque pas la mise en ligne (ni les résultats FFHB) :
+  // le fichier est ignoré et signalé dans l'Action. En local, le build échoue pour le voir tout de suite.
+  if (process.env.GITHUB_ACTIONS) {
+    return lireNumeros(noms, (message) => console.warn(`::warning::${message}`));
+  }
   return lireNumeros(noms);
 }
 
