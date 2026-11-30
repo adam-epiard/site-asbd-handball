@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-29T20:23:23.411Z",
+  "majLe": "2026-11-30T13:59:46.197Z",
   "poules": [
     {
       "id": "191755",
@@ -127,19 +127,6 @@
       "classement": [
         {
           "place": 1,
-          "equipe": "LA FERRIERE VHB 2",
-          "club": false,
-          "points": 23,
-          "joues": 9,
-          "gagnes": 7,
-          "nuls": 0,
-          "perdus": 2,
-          "butsPour": 286,
-          "butsContre": 222,
-          "difference": 64
-        },
-        {
-          "place": 2,
           "equipe": "LE CH DES ACHARDS 1",
           "club": false,
           "points": 22,
@@ -152,7 +139,7 @@
           "difference": 69
         },
         {
-          "place": 3,
+          "place": 2,
           "equipe": "AS BRUFFIERE DEFONTAINE VHB",
           "club": true,
           "points": 20,
@@ -163,6 +150,19 @@
           "butsPour": 268,
           "butsContre": 248,
           "difference": 20
+        },
+        {
+          "place": 3,
+          "equipe": "LA FERRIERE VHB 2",
+          "club": false,
+          "points": 19,
+          "joues": 9,
+          "gagnes": 7,
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 286,
+          "butsContre": 222,
+          "difference": 64
         },
         {
           "place": 4,

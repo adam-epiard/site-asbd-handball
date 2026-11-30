@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-27T18:31:08.749Z",
+  "majLe": "2026-11-30T13:59:46.197Z",
   "poules": [
     {
       "id": "193573",
@@ -398,14 +398,14 @@
           "journee": 9,
           "date": null,
           "domicile": {
-            "nom": "AS BRUFFIERE",
-            "club": true,
+            "nom": "HB CLISSON",
+            "club": false,
             "score": null,
             "scoreMT": null
           },
           "exterieur": {
-            "nom": "HB CLISSON",
-            "club": false,
+            "nom": "AS BRUFFIERE",
+            "club": true,
             "score": null,
             "scoreMT": null
           }
@@ -551,14 +551,14 @@
           "journee": 18,
           "date": null,
           "domicile": {
-            "nom": "HB CLISSON",
-            "club": false,
+            "nom": "AS BRUFFIERE",
+            "club": true,
             "score": null,
             "scoreMT": null
           },
           "exterieur": {
-            "nom": "AS BRUFFIERE",
-            "club": true,
+            "nom": "HB CLISSON",
+            "club": false,
             "score": null,
             "scoreMT": null
           }
