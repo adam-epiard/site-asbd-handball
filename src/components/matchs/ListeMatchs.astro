@@ -6,7 +6,7 @@
  * avecEquipe : chaque ligne indique l'équipe du club concernée, avec un lien vers sa page.
  */
 import Resultat from './Resultat.astro';
-import { libelleHeure, libelleJourCourt, libelleJourMatch, nomEquipe, type Match } from '../../lib/matchs';
+import { libelleHeure, libelleJourCourt, libelleJourMatch, nomEquipe, texteLisible, type Match } from '../../lib/matchs';
 
 interface Props {
   matchs: Match[];
@@ -47,7 +47,7 @@ const groupes =
                           {m.equipe.nom}
                         </a>
                       )}
-                      {m.coupe && <span class="ligne-match__coupe" title={m.competition ?? undefined}>Coupe</span>}
+                      {m.coupe && <span class="ligne-match__coupe" title={m.competition ? texteLisible(m.competition) : undefined}>Coupe</span>}
                     </span>
                   )}
                   <span class="ligne-match__camps">

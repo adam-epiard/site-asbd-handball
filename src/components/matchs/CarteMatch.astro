@@ -5,7 +5,7 @@
  * - variante « resultat » : fond blanc, scores en grand et résultat du club.
  */
 import Resultat from './Resultat.astro';
-import { libelleHeure, libelleJourMatch, nomEquipe, type Match } from '../../lib/matchs';
+import { libelleHeure, libelleJourMatch, nomEquipe, texteLisible, type Match } from '../../lib/matchs';
 
 interface Props {
   match: Match;
@@ -49,7 +49,7 @@ const afficherScores = variante === 'resultat' && match.joue;
   {
     (match.resultat || match.competition) && (
       <footer class="carte-match__pied">
-        {match.competition && <span class="carte-match__competition">{match.competition}</span>}
+        {match.competition && <span class="carte-match__competition">{texteLisible(match.competition)}</span>}
         {afficherScores && match.resultat && <Resultat resultat={match.resultat} />}
       </footer>
     )

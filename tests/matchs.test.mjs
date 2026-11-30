@@ -21,6 +21,7 @@ import {
   parSemaine,
   prochainMatch,
   semaineAMontrer,
+  texteLisible,
 } from '../src/lib/matchs-outils.ts';
 
 const equipe = { id: 'seniors-f', nom: 'Seniors F', lien: '/equipe-feminine/seniors-f/' };
@@ -63,13 +64,36 @@ test('lundiDe', () => {
 });
 
 test('nomEquipe : préfixes FFHB retirés, ASBD pour le club', () => {
-  assert.equal(nomEquipe({ nom: 'U11F85 C.HAUT BOCAGE*PHB 1', club: false }), 'HAUT BOCAGE*PHB 1');
-  assert.equal(nomEquipe({ nom: 'D1M 85 C.LES HERBIERS* SEVRE 1', club: false }), 'LES HERBIERS* SEVRE 1');
-  assert.equal(nomEquipe({ nom: 'U15F85 E.LUCON*MAGNILS', club: false }), 'LUCON*MAGNILS');
-  assert.equal(nomEquipe({ nom: 'HBAC STE PAZANNE', club: false }), 'HBAC STE PAZANNE');
-  assert.equal(nomEquipe({ nom: 'HT BOCAGE*PHB', club: false }), 'HT BOCAGE*PHB');
+  assert.equal(nomEquipe({ nom: 'U11F85 C.HAUT BOCAGE*PHB 1', club: false }), 'Haut Bocage*PHB 1');
+  assert.equal(nomEquipe({ nom: 'D1M 85 C.LES HERBIERS* SEVRE 1', club: false }), 'Les Herbiers* Sèvre 1');
+  assert.equal(nomEquipe({ nom: 'U15F85 E.LUCON*MAGNILS', club: false }), 'Luçon*Magnils');
+  assert.equal(nomEquipe({ nom: 'U12M85* E.FONTENAY*FOUSSAIS 1', club: false }), 'Fontenay*Foussais 1');
+  assert.equal(nomEquipe({ nom: 'HBAC STE PAZANNE', club: false }), 'HBAC Ste Pazanne');
+  assert.equal(nomEquipe({ nom: 'HT BOCAGE*PHB', club: false }), 'HT Bocage*PHB');
   assert.equal(nomEquipe({ nom: 'AS BRUFFIERE DEFONTAINE VHB', club: true }), 'ASBD');
   assert.equal(nomEquipe({ nom: 'AS BRUFFIERE 2', club: true }), 'ASBD 2');
+});
+
+test('texteLisible : casse normale, sigles et accents des noms FFHB', () => {
+  assert.equal(texteLisible('SEVRE VENDEE HANDBALL'), 'Sèvre Vendée Handball');
+  assert.equal(texteLisible('LA ROCHE SUR YON VHB 1'), 'La Roche sur Yon VHB 1');
+  assert.equal(texteLisible('HBC DU LAC'), 'HBC du Lac');
+  assert.equal(texteLisible("CH D'AIZENAY 1"), "CH d'Aizenay 1");
+  assert.equal(texteLisible('SABLES ETUDIANT CLUB-OLONNE HB 1'), 'Sables Étudiant Club-Olonne HB 1');
+  assert.equal(texteLisible('ATLANTIQUE REZE'), 'Atlantique Rezé');
+  assert.equal(texteLisible('D1FPL ; POULE C'), 'D1FPL ; Poule C');
+  assert.equal(texteLisible('U11F 85 BRASSAGE POULE A'), 'U11F 85 Brassage poule A');
+  assert.equal(texteLisible('TOURNOI A LA FERRIERE 2 QUALIFIES'), 'Tournoi à La Ferrière 2 qualifiés');
+  assert.equal(texteLisible('COUPE PDLL MASC DEP ; 1E TOUR'), 'Coupe PDLL masc dép ; 1er tour');
+  assert.equal(texteLisible("COUPE DE FRANCE CAISSE D'EPARGNE DEPARTEMENTALE FEMININE 2026-2027"), "Coupe de France Caisse d'Épargne départementale féminine 2026-2027");
+  assert.equal(texteLisible('U11F 85 1ERE DIV PHASE 2'), 'U11F 85 1re div phase 2');
+  assert.equal(texteLisible('MATCHS SIMPLES 21 22 NOVEMBRE'), 'Matchs simples 21 22 novembre');
+  assert.equal(texteLisible('CHAMPONNATS U11 F PHASE 2'), 'Championnats U11 F phase 2');
+  assert.equal(texteLisible('ASC LA MONTAGNE'), 'ASC La Montagne');
+  assert.equal(texteLisible('HBC DU HAVRE DE VIE'), 'HBC du Havre de Vie');
+  assert.equal(texteLisible('1ER TOUR'), '1er tour');
+  assert.equal(texteLisible('PLATEAUX ECOLE DE HAND (U8)'), 'Plateaux École de Hand (U8)');
+  assert.equal(texteLisible('Coupe PDL'), 'Coupe PDL', 'un texte déjà en casse mixte est gardé tel quel');
 });
 
 test('estCoupe', () => {
@@ -167,4 +191,12 @@ test('parCoupe : une entrée par coupe, puis par tour, dans l\'ordre des matchs'
     ],
   );
   assert.deepEqual(parCoupe([match('2026-11-14', '21:00')]), []);
+});
+
+test('libelleJourMatch et libelleJourCourt : « 1er » pour le premier du mois', async () => {
+  const { libelleJourMatch, libelleJourCourt } = await import('../src/lib/matchs-outils.ts');
+  assert.equal(libelleJourMatch('2027-05-01'), 'samedi 1er mai');
+  assert.equal(libelleJourCourt('2027-05-01'), 'sam. 1er mai');
+  assert.equal(libelleJourMatch('2026-12-05'), 'samedi 5 décembre');
+  assert.equal(libelleJourMatch('2026-12-11'), 'vendredi 11 décembre');
 });

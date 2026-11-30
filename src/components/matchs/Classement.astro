@@ -3,7 +3,7 @@
  * Classement d'une poule, la ligne du club mise en avant.
  * Sur téléphone, seules les colonnes essentielles restent (rang, équipe, points, joués, différence).
  */
-import { nomEquipe, type LigneClassement } from '../../lib/matchs';
+import { nomEquipe, texteLisible, type LigneClassement } from '../../lib/matchs';
 
 interface Props {
   lignes: LigneClassement[];
@@ -19,7 +19,7 @@ const signe = (n: number | null) => (n === null ? '' : n > 0 ? `+${n}` : String(
   lignes.length > 0 && (
     <div class="classement">
       <table>
-        <caption>{poule}</caption>
+        <caption>{texteLisible(poule)}</caption>
         <thead>
           <tr>
             <th scope="col" class="classement__rang">

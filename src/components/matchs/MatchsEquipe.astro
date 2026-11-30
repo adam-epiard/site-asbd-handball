@@ -23,6 +23,7 @@ import {
   parCoupe,
   phasesEquipe,
   prochainMatch,
+  texteLisible,
 } from '../../lib/matchs';
 
 type Bloc = 'prochain' | 'dernier' | 'calendrier' | 'classement' | 'coupes';
@@ -116,7 +117,7 @@ const bilan = (c: (typeof coupes)[number]) => {
                 >
                   {phases.map((ph) => (
                     <div slot={ph.id}>
-                      {ph.nom && <p class="matchs-equipe__phase">{ph.nom}</p>}
+                      {ph.nom && <p class="matchs-equipe__phase">{texteLisible(ph.nom)}</p>}
                       <CalendrierClassement
                         matchs={avecCalendrier ? ph.matchs : []}
                         classement={avecClassement ? ph.classement : null}
@@ -143,12 +144,12 @@ const bilan = (c: (typeof coupes)[number]) => {
             {coupes.map((c) => (
               <article class="coupe">
                 <header class="coupe__entete">
-                  <h3 class="coupe__nom">{c.nom}</h3>
+                  <h3 class="coupe__nom">{texteLisible(c.nom)}</h3>
                   {bilan(c) && <p class="coupe__bilan">{bilan(c)}</p>}
                 </header>
                 {c.tours.map((t) => (
                   <div class="coupe__tour">
-                    {t.nom && t.nom !== c.nom && <h4 class="coupe__tour-nom">{t.nom}</h4>}
+                    {t.nom && t.nom !== c.nom && <h4 class="coupe__tour-nom">{texteLisible(t.nom)}</h4>}
                     <ListeMatchs matchs={t.matchs} />
                   </div>
                 ))}

@@ -102,14 +102,21 @@ function ajouterJours(jour: string, n: number): string {
   return d.toISOString().slice(0, 10);
 }
 
-/** « samedi 21 novembre » */
+/** « 1 mai » → « 1er mai » (le jour est toujours le 2e mot). */
+const premierDuMois = (libelle: string) => libelle.replace(/^(\S+) 1 /, '$1 1er ');
+
+/** « samedi 21 novembre », « samedi 1er mai » */
 export function libelleJourMatch(jour: string): string {
-  return new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  return premierDuMois(
+    new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }),
+  );
 }
 
-/** « sam. 21 nov. » */
+/** « sam. 21 nov. », « sam. 1er mai » */
 export function libelleJourCourt(jour: string): string {
-  return new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' });
+  return premierDuMois(
+    new Date(`${jour}T12:00:00Z`).toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }),
+  );
 }
 
 /** « 20:30 » */
@@ -137,10 +144,86 @@ export function nomEquipe(camp: { nom: string; club: boolean }): string {
     const numero = camp.nom.match(/\s(\d)$/)?.[1];
     return numero ? `${NOM_CLUB} ${numero}` : NOM_CLUB;
   }
-  return camp.nom
-    .replace(/^(?:U\d{1,2}\s?[MFX]?|[DR]\d{1,2}\s?[MF]?)\s?\d{2}\s+(?=\S)/, '')
-    .replace(/^[CE]\.(?=\S)/, '')
-    .trim();
+  return texteLisible(
+    camp.nom
+      .replace(/^(?:U\d{1,2}\s?[MFX]?|[DR]\d{1,2}\s?[MF]?)\s?\d{2}\*?\s+(?=\S)/, '')
+      .replace(/^[CE]\.(?=\S)/, '')
+      .trim(),
+  );
+}
+
+/** Mots que la FFHB écrit sans accent. */
+const ACCENTS: Record<string, string> = {
+  VENDEE: 'Vendée', SEVRE: 'Sèvre', FERRIERE: 'Ferrière', LUCON: 'Luçon', LUCONNAIS: 'Luçonnais',
+  REZE: 'Rezé', ETUDIANT: 'Étudiant', EPARGNE: 'Épargne', LIGERIEN: 'Ligérien', PAYRE: 'Payré',
+  DEPARTEMENTALE: 'départementale', DEPARTEMENTAL: 'départemental', DEP: 'dép', FEMININE: 'féminine',
+  FEMININES: 'féminines', TROPHEE: 'Trophée', COMPETITIVE: 'compétitive', QUALIFIES: 'qualifiés',
+  REGIONALE: 'régionale', REGIONAL: 'régional', PREMIERE: 'première', CHAMPONNATS: 'Championnats',
+  ELITE: 'élite', DEFONTAINE: 'Défontaine', BRUFFIERE: 'Bruffière', BOCAGE: 'Bocage',
+  ECOLE: 'École', LEO: 'Léo', LOUE: 'Loué', SILLE: 'Sillé', LEGE: 'Legé', HERIC: 'Héric',
+  ERNEENNE: 'Ernéenne', POIRE: 'Poiré', ETIENNE: 'Étienne', ETIVAL: 'Étival', ECLAIR: 'Éclair',
+  LUCE: 'Lucé', SUCE: 'Sucé', JOURNEE: 'journée',
+};
+
+/** Mots courants écrits en minuscules (sauf en début de texte). */
+const MINUSCULES = new Set([
+  'DE', 'DU', 'DES', 'EN', 'ET', 'SUR', 'SOUS', 'AUX', 'AU',
+  'POULE', 'PHASE', 'BRASSAGE', 'TOUR', 'DIV', 'DIVISION', 'SIMPLES', 'MASC', 'FEM', 'MASCULINE', 'MASCULINES',
+  'CHAMPIONNAT', 'CHAMPIONNATS', 'JOURNEE', 'GROUPE',
+  'JANVIER', 'FEVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN', 'JUILLET', 'AOUT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DECEMBRE',
+  'DEPARTEMENTALE', 'DEPARTEMENTAL', 'DEP', 'FEMININE', 'FEMININES', 'COMPETITIVE', 'QUALIFIES', 'REGIONALE', 'REGIONAL', 'PREMIERE', 'ELITE',
+]);
+
+/** Mots courts qui ne sont pas des sigles. */
+// LA, LE, LES gardent la majuscule : ils ouvrent presque toujours un nom de lieu (La Ferrière, Le Mans).
+const MOTS_COURTS = new Set(['LAC', 'YON', 'ST', 'STE', 'SUD', 'NOV', 'BOIS', 'PAYS', 'VIE', 'LA', 'LE', 'LES']);
+
+/** Sigles de plus de 3 lettres. */
+const SIGLES = new Set(['HBAC', 'PDLL', 'ASBD', 'FFHB', 'ASPTT', 'HBCB']);
+
+const capitale = (mot: string) => mot.charAt(0) + mot.slice(1).toLowerCase();
+
+/**
+ * Nom FFHB en casse normale : « SEVRE VENDEE HANDBALL » → « Sèvre Vendée Handball »,
+ * « D1FPL ; POULE C » → « D1FPL ; Poule C ». Les sigles (HB, VHB, PDLL...) et les codes
+ * avec chiffres (U11F, D1M85) restent en majuscules. Un texte qui contient déjà des minuscules
+ * est rendu tel quel.
+ */
+export function texteLisible(texte: string): string {
+  if (/[a-zà-ÿ]/.test(texte)) return texte;
+  const mots = [...texte.matchAll(/[A-ZÀ-Ý0-9]+/g)];
+  // Le premier mot qui n'est pas un code (U11F, D1M85) prend la majuscule ; un ordinal (1ER) compte comme un mot.
+  const ordinal = /^(\d+)(ER|ERE|E)$/;
+  const premier = mots.find((m) => !/\d/.test(m[0]) || ordinal.test(m[0]))?.index;
+  let resultat = '';
+  let fin = 0;
+  mots.forEach((m, i) => {
+    const mot = m[0];
+    const debut = m.index!;
+    const precedent = mots[i - 1]?.[0];
+    const suivant = mots[i + 1];
+    const apostrophe = texte[debut + mot.length] === "'";
+    let lisible: string;
+    if (/\d/.test(mot)) {
+      const o = mot.match(ordinal);
+      lisible = o ? (o[1] === '1' ? (o[2] === 'ERE' ? '1re' : '1er') : `${o[1]}e`) : mot;
+    } else if ((mot === 'D' || mot === 'L') && apostrophe) {
+      lisible = debut === premier ? mot : mot.toLowerCase();
+    } else if (mot === 'A' && suivant && precedent !== 'POULE' && precedent !== 'GROUPE') {
+      lisible = 'à';
+    } else if (SIGLES.has(mot) || (mot.length <= 3 && !MINUSCULES.has(mot) && !MOTS_COURTS.has(mot) && !ACCENTS[mot])) {
+      lisible = mot;
+    } else if (MINUSCULES.has(mot) && debut !== premier) {
+      lisible = (ACCENTS[mot] ?? mot).toLowerCase();
+    } else {
+      const base = ACCENTS[mot] ?? mot;
+      lisible = capitale(base.charAt(0).toUpperCase() + base.slice(1));
+      if (ACCENTS[mot]) lisible = base.charAt(0).toUpperCase() + base.slice(1);
+    }
+    resultat += texte.slice(fin, debut) + lisible;
+    fin = debut + mot.length;
+  });
+  return resultat + texte.slice(fin);
 }
 
 // ---------- Construction des matchs ----------
