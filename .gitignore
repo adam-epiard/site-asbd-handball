@@ -28,3 +28,6 @@ reviews/
 
 # aperçus de la gazette, générés au build par npm run gazette:apercus
 src/assets/gazette/
+
+# compteur d'envois des formulaires, créé par le serveur (et par les tests)
+public/api/limites/

@@ -54,6 +54,27 @@ verifier(estSpam(['site_web' => '', 'ouvert_le' => (string) ($maintenant - 1000)
 verifier(!estSpam(['site_web' => '', 'ouvert_le' => (string) ($maintenant - 5000)], $maintenant), 'envoi après 5 s = ok');
 verifier(!estSpam(['site_web' => ''], $maintenant), 'sans horodatage (sans JS) = ok');
 
+// test_limite_envois
+$fichierTest = sys_get_temp_dir() . '/limites-test-' . getmypid() . '.json';
+@unlink($fichierTest);
+$t = 1_700_000_000;
+$passes = 0;
+for ($i = 0; $i < LIMITE_PAR_VISITEUR; $i++) {
+    $passes += autoriserEnvoi($fichierTest, '203.0.113.1', $t + $i) ? 1 : 0;
+}
+verifier($passes === LIMITE_PAR_VISITEUR, 'envois sous la limite acceptés');
+verifier(!autoriserEnvoi($fichierTest, '203.0.113.1', $t + 10), 'un envoi de trop refusé (même visiteur)');
+verifier(autoriserEnvoi($fichierTest, '203.0.113.2', $t + 10), 'un autre visiteur passe');
+verifier(autoriserEnvoi($fichierTest, '203.0.113.1', $t + FENETRE_LIMITE_S + 1), 'de nouveau possible une heure après');
+verifier(!str_contains((string) file_get_contents($fichierTest), '203.0.113'), 'adresse IP jamais en clair');
+@unlink($fichierTest);
+for ($i = 0; $i < LIMITE_TOTALE; $i++) {
+    autoriserEnvoi($fichierTest, "198.51.100.$i", $t);
+}
+verifier(!autoriserEnvoi($fichierTest, '198.51.100.250', $t + 1), 'limite totale du site atteinte');
+@unlink($fichierTest);
+verifier(autoriserEnvoi('/dossier/inexistant/envois.json', '203.0.113.1', $t), 'fichier inutilisable : envoi autorisé');
+
 // Partie 2 : HTTP
 echo "HTTP\n";
 $dossier = sys_get_temp_dir() . '/formulaire-test-' . getmypid();
@@ -95,6 +116,15 @@ function requete(int $port, string $methode, array $champs, bool $json): array
     return [$code, substr($reponse, 0, $tailleEntetes), substr($reponse, $tailleEntetes)];
 }
 
+$limites = realpath(__DIR__ . '/../public/api') . '/limites';
+function viderLimites(string $limites): void
+{
+    @unlink("$limites/envois.json");
+    @unlink("$limites/.htaccess");
+    @rmdir($limites);
+}
+viderLimites($limites);
+
 $port = 8791;
 $serveur = demarrer($faux, $port);
 $base = ['formulaire' => 'contact', 'site_web' => ''] + $contactValide;
@@ -122,7 +152,23 @@ verifier($code === 200 && !file_exists($boite), 'piège : réponse ok, aucun e-m
 verifier($code === 303 && str_contains($entetes, 'Location: /message-envoye/'), 'sans JS : redirection vers /message-envoye/');
 [$code, $entetes] = requete($port, 'POST', ['email' => 'faux'] + $base, false);
 verifier($code === 303 && str_contains($entetes, 'Location: /message-non-envoye/'), 'sans JS : erreur vers /message-non-envoye/');
+
+// test_limite_http
+verifier(is_file("$limites/.htaccess") && str_contains((string) file_get_contents("$limites/.htaccess"), 'Require all denied'), 'dossier des limites fermé aux visiteurs');
+viderLimites($limites);
+@unlink($boite);
+for ($i = 0; $i < LIMITE_PAR_VISITEUR; $i++) {
+    requete($port, 'POST', $base, true);
+}
+[$code, , $corps] = requete($port, 'POST', $base, true);
+verifier($code === 429 && json_decode($corps, true)['ok'] === false, 'trop d\'envois (429)');
+verifier(substr_count((string) @file_get_contents($boite), '---FIN---') === LIMITE_PAR_VISITEUR, 'aucun e-mail au-delà de la limite');
+[$code, $entetes] = requete($port, 'POST', $base, false);
+verifier($code === 303 && str_contains($entetes, 'Location: /message-non-envoye/'), 'sans JS, trop d\'envois : vers /message-non-envoye/');
+[$code] = requete($port, 'POST', ['email' => 'faux'] + $base, true);
+verifier($code === 422, 'message invalide : erreur de saisie, pas de limite');
 proc_terminate($serveur);
+viderLimites($limites);
 
 // test_echec_envoi
 $serveur = demarrer($fauxEchec, $port + 1);
@@ -130,6 +176,7 @@ $serveur = demarrer($fauxEchec, $port + 1);
 verifier($code === 500 && json_decode($corps, true)['ok'] === false, 'échec de mail() (500)');
 proc_terminate($serveur);
 
+viderLimites($limites);
 array_map('unlink', glob("$dossier/*") ?: []);
 @rmdir($dossier);
 

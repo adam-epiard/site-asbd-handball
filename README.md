@@ -101,6 +101,7 @@ Les formulaires envoient vers `public/api/formulaire.php`, un petit script PHP e
 
 - Destinataire, expéditeur et champs : en tête de `public/api/formulaire-lib.php`.
 - Anti-spam : champ piège invisible (`site_web`) et refus des envois en moins de 3 secondes.
+- Limite d'envois : 5 messages par heure et par visiteur, 30 par heure pour tout le site (réglages en tête de `formulaire-lib.php`). Au-delà, le visiteur voit « Le message n'est pas parti » avec l'adresse du club. Le compteur vit sur le serveur dans `api/limites/` (créé tout seul, fermé aux visiteurs, hors de Git).
 - PHP ne tourne pas avec `npm run dev` : l'envoi réel se teste sur le site de test.
 - Tests du script : `php tests/formulaire.test.php` (PHP 8.3 en ligne de commande).
 - Si aucun e-mail n'arrive : vérifier dans OVH, onglet **Plus > Scripts e-mail**, que l'envoi d'e-mails par script est actif.

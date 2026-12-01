@@ -31,7 +31,7 @@ Le site a été conçu par l'ASBD Vendée Handball.
 
 Le site ne dépose aucun cookie de suivi et n'utilise aucun outil de mesure d'audience.
 
-Les informations envoyées avec les formulaires de contact et de partenariat (nom, e-mail, société, téléphone, message) servent uniquement à vous répondre. Elles sont transmises par e-mail aux bénévoles du club chargés de la communication, ne sont pas conservées sur le site, ne sont ni vendues ni cédées, et sont supprimées au plus tard 3 ans après notre dernier échange. Ce traitement repose sur votre demande de prise de contact.
+Les informations envoyées avec les formulaires de contact et de partenariat (nom, e-mail, société, téléphone, message) servent uniquement à vous répondre. Elles sont transmises par e-mail aux bénévoles du club chargés de la communication, ne sont pas conservées sur le site, ne sont ni vendues ni cédées, et sont supprimées au plus tard 3 ans après notre dernier échange. Ce traitement repose sur votre demande de prise de contact. Pour limiter les envois abusifs, le site garde aussi pendant une heure l'heure de chaque envoi et une empreinte de votre adresse IP (jamais l'adresse elle-même), puis l'efface automatiquement.
 
 La boutique est fournie par HelloAsso, qui applique sa propre politique de confidentialité. La carte du plan d'accès, fournie par Google Maps, ne se charge que si vous cliquez sur « Afficher la carte » : aucune donnée n'est envoyée à Google avant ce clic.
 
