@@ -11,6 +11,11 @@ const EXPEDITEUR = 'communication@labruffierehandball.com';
 const NOM_EXPEDITEUR = "Site de l'ASBD";
 const DELAI_MINIMUM_MS = 3000;
 
+/** Limite d'envois : par visiteur (adresse IP) et pour tout le site, sur une fenêtre glissante. */
+const LIMITE_PAR_VISITEUR = 5;
+const LIMITE_TOTALE = 30;
+const FENETRE_LIMITE_S = 3600;
+
 /** Champs par formulaire : [obligatoire, longueur maximale, libellé]. */
 const FORMULAIRES = [
     'contact' => [
@@ -77,6 +82,62 @@ function estSpam(array $brut, int $maintenantMs): bool
     }
     // Sans JavaScript, pas d'horodatage : seul le champ piège protège.
     return false;
+}
+
+/**
+ * Compte un envoi et dit s'il reste sous les limites.
+ * Le fichier garde seulement l'heure des envois de la dernière heure, avec l'adresse IP
+ * hachée (jamais en clair). Verrou exclusif : deux envois simultanés ne se marchent pas dessus.
+ * Si le fichier est inutilisable, l'envoi passe : un problème de disque ne doit pas bloquer le club.
+ */
+function autoriserEnvoi(string $fichier, string $ip, int $maintenant): bool
+{
+    $poignee = @fopen($fichier, 'c+');
+    if ($poignee === false) {
+        return true;
+    }
+    try {
+        if (!flock($poignee, LOCK_EX)) {
+            return true;
+        }
+        $envois = json_decode((string) stream_get_contents($poignee), true);
+        $envois = is_array($envois) ? $envois : [];
+
+        // On ne garde que la dernière heure.
+        $envois = array_values(array_filter(
+            $envois,
+            fn ($e) => is_array($e) && is_int($e['t'] ?? null) && $maintenant - $e['t'] < FENETRE_LIMITE_S,
+        ));
+
+        $visiteur = hash('sha256', $ip);
+        $duVisiteur = count(array_filter($envois, fn ($e) => ($e['v'] ?? '') === $visiteur));
+        if ($duVisiteur >= LIMITE_PAR_VISITEUR || count($envois) >= LIMITE_TOTALE) {
+            return false;
+        }
+
+        $envois[] = ['t' => $maintenant, 'v' => $visiteur];
+        ftruncate($poignee, 0);
+        rewind($poignee);
+        fwrite($poignee, (string) json_encode($envois));
+        fflush($poignee);
+        return true;
+    } finally {
+        flock($poignee, LOCK_UN);
+        fclose($poignee);
+    }
+}
+
+/** Dossier du fichier des limites, fermé aux visiteurs (créé au premier envoi). */
+function fichierLimites(string $dossier): string
+{
+    if (!is_dir($dossier)) {
+        @mkdir($dossier, 0700, true);
+    }
+    $htaccess = "$dossier/.htaccess";
+    if (is_dir($dossier) && !file_exists($htaccess)) {
+        @file_put_contents($htaccess, "Require all denied\n");
+    }
+    return "$dossier/envois.json";
 }
 
 /** Une seule ligne, sans caractère de contrôle. */

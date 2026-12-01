@@ -44,6 +44,13 @@ if ($erreurs !== []) {
     repondre($enJson, 422, ['ok' => false, 'erreurs' => $erreurs]);
 }
 
+// Compté seulement pour un message valide : une faute de frappe ne bloque personne.
+// Hors limite : même réponse qu'une panne d'envoi, qui propose d'écrire directement au club.
+$fichier = fichierLimites(__DIR__ . '/limites');
+if (!autoriserEnvoi($fichier, (string) ($_SERVER['REMOTE_ADDR'] ?? ''), time())) {
+    repondre($enJson, 429, ['ok' => false]);
+}
+
 $email = construireEmail($donnees, $formulaire);
 $envoye = mail(DESTINATAIRE, $email['sujet'], $email['corps'], $email['entetes'], '-f' . EXPEDITEUR);
 
