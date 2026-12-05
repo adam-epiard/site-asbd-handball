@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-30T21:39:36.140Z",
+  "majLe": "2026-12-05T20:19:07.776Z",
   "poules": [
     {
       "id": "193573",
@@ -107,6 +107,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "HT BOCAGE*PHB",
+          "club": false,
+          "points": 17,
+          "joues": 7,
+          "gagnes": 5,
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 165,
+          "butsContre": 140,
+          "difference": 25
+        },
+        {
+          "place": 2,
           "equipe": "ATLANTIQUE REZE",
           "club": false,
           "points": 16,
@@ -117,19 +130,6 @@
           "butsPour": 144,
           "butsContre": 110,
           "difference": 34
-        },
-        {
-          "place": 2,
-          "equipe": "HT BOCAGE*PHB",
-          "club": false,
-          "points": 14,
-          "joues": 6,
-          "gagnes": 4,
-          "nuls": 0,
-          "perdus": 2,
-          "butsPour": 145,
-          "butsContre": 121,
-          "difference": 24
         },
         {
           "place": 3,
@@ -146,6 +146,19 @@
         },
         {
           "place": 4,
+          "equipe": "TRIGNAC HB",
+          "club": false,
+          "points": 13,
+          "joues": 7,
+          "gagnes": 3,
+          "nuls": 0,
+          "perdus": 4,
+          "butsPour": 150,
+          "butsContre": 145,
+          "difference": 5
+        },
+        {
+          "place": 5,
           "equipe": "HBAC STE PAZANNE",
           "club": false,
           "points": 13,
@@ -156,19 +169,6 @@
           "butsPour": 149,
           "butsContre": 125,
           "difference": 24
-        },
-        {
-          "place": 5,
-          "equipe": "TRIGNAC HB",
-          "club": false,
-          "points": 12,
-          "joues": 6,
-          "gagnes": 3,
-          "nuls": 0,
-          "perdus": 3,
-          "butsPour": 131,
-          "butsContre": 125,
-          "difference": 6
         },
         {
           "place": 6,

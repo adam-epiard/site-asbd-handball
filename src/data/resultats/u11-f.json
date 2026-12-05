@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-05T12:35:12.844Z",
+  "majLe": "2026-12-05T20:19:07.776Z",
   "poules": [
     {
       "id": "192865",
@@ -250,6 +250,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "LA ROCHE SUR YON VHB",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 26,
+          "butsContre": 42,
+          "difference": -16
+        },
+        {
+          "place": 2,
           "equipe": "U11F85 C.HAUT BOCAGE*PHB 1",
           "club": false,
           "points": 3,
@@ -262,7 +275,7 @@
           "difference": 24
         },
         {
-          "place": 2,
+          "place": 3,
           "equipe": "HBC FONTENAISIEN",
           "club": false,
           "points": 3,
@@ -275,7 +288,20 @@
           "difference": 12
         },
         {
-          "place": 3,
+          "place": 4,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 1,
+          "joues": 1,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 7,
+          "butsContre": 15,
+          "difference": -8
+        },
+        {
+          "place": 5,
           "equipe": "SL CHAVAGNES EN PAILLERS",
           "club": false,
           "points": 1,
@@ -286,32 +312,6 @@
           "butsPour": 3,
           "butsContre": 15,
           "difference": -12
-        },
-        {
-          "place": 4,
-          "equipe": "LA ROCHE SUR YON VHB",
-          "club": false,
-          "points": 1,
-          "joues": 1,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 11,
-          "butsContre": 35,
-          "difference": -24
-        },
-        {
-          "place": 5,
-          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
-          "club": true,
-          "points": 0,
-          "joues": 0,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 0,
-          "butsPour": 0,
-          "butsContre": 0,
-          "difference": 0
         }
       ],
       "journeesLues": [

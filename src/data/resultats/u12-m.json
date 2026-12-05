@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-22T11:57:58.545Z",
+  "majLe": "2026-12-05T20:19:07.776Z",
   "poules": [
     {
       "id": "192722",
@@ -250,42 +250,42 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "CLUB DE HAND D'AIZENAY",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 36,
+          "butsContre": 45,
+          "difference": -9
+        },
+        {
+          "place": 2,
           "equipe": "U12M85 E.VICOMTAIS*ST FLORENT",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 47,
+          "butsContre": 37,
+          "difference": 10
+        },
+        {
+          "place": 3,
+          "equipe": "U12M85* E.FONTENAY*FOUSSAIS 1",
           "club": false,
           "points": 3,
           "joues": 1,
           "gagnes": 1,
           "nuls": 0,
           "perdus": 0,
-          "butsPour": 30,
-          "butsContre": 19,
+          "butsPour": 17,
+          "butsContre": 6,
           "difference": 11
-        },
-        {
-          "place": 2,
-          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
-          "club": true,
-          "points": 1,
-          "joues": 1,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 19,
-          "butsContre": 30,
-          "difference": -11
-        },
-        {
-          "place": 3,
-          "equipe": "CLUB DE HAND D'AIZENAY",
-          "club": false,
-          "points": 1,
-          "joues": 1,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 18,
-          "butsContre": 28,
-          "difference": -10
         },
         {
           "place": 4,
@@ -302,16 +302,16 @@
         },
         {
           "place": 5,
-          "equipe": "U12M85* E.FONTENAY*FOUSSAIS 1",
-          "club": false,
-          "points": 0,
-          "joues": 0,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 2,
+          "joues": 2,
           "gagnes": 0,
           "nuls": 0,
-          "perdus": 0,
-          "butsPour": 0,
-          "butsContre": 0,
-          "difference": 0
+          "perdus": 2,
+          "butsPour": 25,
+          "butsContre": 47,
+          "difference": -22
         }
       ],
       "journeesLues": [
@@ -351,14 +351,14 @@
           "domicile": {
             "nom": "U12M85* E.FONTENAY*FOUSSAIS 1",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 17,
+            "scoreMT": 7
           },
           "exterieur": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 6,
+            "scoreMT": 1
           }
         },
         {
