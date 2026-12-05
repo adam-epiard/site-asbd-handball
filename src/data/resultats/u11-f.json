@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-16T14:06:03.492Z",
+  "majLe": "2026-12-05T12:35:12.844Z",
   "poules": [
     {
       "id": "192865",
@@ -334,14 +334,14 @@
           "domicile": {
             "nom": "LA ROCHE SUR YON VHB",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 15,
+            "scoreMT": 4
           },
           "exterieur": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 7,
+            "scoreMT": 2
           }
         },
         {

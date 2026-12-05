@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-11-21T19:04:24.635Z",
+  "majLe": "2026-12-05T12:35:12.844Z",
   "poules": [
     {
       "id": "197847",
@@ -115,14 +115,14 @@
           "domicile": {
             "nom": "SEVRE VENDEE HANDBALL",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 5,
+            "scoreMT": 2
           },
           "exterieur": {
             "nom": "AS BRUFFIERE DEFONTAINE VENDEE HANDBALL",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 0,
+            "scoreMT": 0
           }
         }
       ]
