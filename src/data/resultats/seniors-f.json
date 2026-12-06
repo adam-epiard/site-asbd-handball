@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-05T20:19:07.776Z",
+  "majLe": "2026-12-06T03:08:50.793Z",
   "poules": [
     {
       "id": "193573",
@@ -107,6 +107,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "ATLANTIQUE REZE",
+          "club": false,
+          "points": 19,
+          "joues": 7,
+          "gagnes": 6,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 171,
+          "butsContre": 134,
+          "difference": 37
+        },
+        {
+          "place": 2,
           "equipe": "HT BOCAGE*PHB",
           "club": false,
           "points": 17,
@@ -119,30 +132,17 @@
           "difference": 25
         },
         {
-          "place": 2,
-          "equipe": "ATLANTIQUE REZE",
-          "club": false,
-          "points": 16,
-          "joues": 6,
-          "gagnes": 5,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 144,
-          "butsContre": 110,
-          "difference": 34
-        },
-        {
           "place": 3,
           "equipe": "HBC DU LAC",
           "club": false,
-          "points": 13,
-          "joues": 6,
-          "gagnes": 5,
+          "points": 16,
+          "joues": 7,
+          "gagnes": 6,
           "nuls": 0,
           "perdus": 1,
-          "butsPour": 154,
-          "butsContre": 133,
-          "difference": 21
+          "butsPour": 189,
+          "butsContre": 148,
+          "difference": 41
         },
         {
           "place": 4,
@@ -174,14 +174,14 @@
           "place": 6,
           "equipe": "HB CLISSON",
           "club": false,
-          "points": 12,
-          "joues": 6,
+          "points": 13,
+          "joues": 7,
           "gagnes": 2,
           "nuls": 2,
-          "perdus": 2,
-          "butsPour": 116,
-          "butsContre": 122,
-          "difference": -6
+          "perdus": 3,
+          "butsPour": 140,
+          "butsContre": 149,
+          "difference": -9
         },
         {
           "place": 7,
@@ -226,14 +226,14 @@
           "place": 10,
           "equipe": "FERRIERE*VICOMTAIS",
           "club": false,
-          "points": 8,
-          "joues": 6,
+          "points": 9,
+          "joues": 7,
           "gagnes": 1,
           "nuls": 0,
-          "perdus": 5,
-          "butsPour": 112,
-          "butsContre": 141,
-          "difference": -29
+          "perdus": 6,
+          "butsPour": 127,
+          "butsContre": 176,
+          "difference": -49
         }
       ],
       "journeesLues": [
