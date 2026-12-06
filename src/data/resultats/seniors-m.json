@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-06T03:08:50.793Z",
+  "majLe": "2026-12-06T20:20:38.927Z",
   "poules": [
     {
       "id": "191755",
@@ -127,6 +127,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "LE CH DES ACHARDS 1",
+          "club": false,
+          "points": 23,
+          "joues": 10,
+          "gagnes": 8,
+          "nuls": 1,
+          "perdus": 1,
+          "butsPour": 369,
+          "butsContre": 302,
+          "difference": 67
+        },
+        {
+          "place": 2,
           "equipe": "AS BRUFFIERE DEFONTAINE VHB",
           "club": true,
           "points": 23,
@@ -139,20 +152,20 @@
           "difference": 28
         },
         {
-          "place": 2,
-          "equipe": "LE CH DES ACHARDS 1",
+          "place": 3,
+          "equipe": "LA FERRIERE VHB 2",
           "club": false,
           "points": 22,
-          "joues": 9,
+          "joues": 10,
           "gagnes": 8,
-          "nuls": 1,
-          "perdus": 0,
-          "butsPour": 335,
-          "butsContre": 266,
-          "difference": 69
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 322,
+          "butsContre": 256,
+          "difference": 66
         },
         {
-          "place": 3,
+          "place": 4,
           "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
           "club": false,
           "points": 22,
@@ -165,7 +178,7 @@
           "difference": 11
         },
         {
-          "place": 4,
+          "place": 5,
           "equipe": "CH D'AIZENAY 1",
           "club": false,
           "points": 21,
@@ -178,7 +191,7 @@
           "difference": -6
         },
         {
-          "place": 5,
+          "place": 6,
           "equipe": "POUZAUGES VHB 3",
           "club": false,
           "points": 20,
@@ -191,7 +204,7 @@
           "difference": 21
         },
         {
-          "place": 6,
+          "place": 7,
           "equipe": "SABLES ETUDIANT CLUB-OLONNE HB 1",
           "club": false,
           "points": 20,
@@ -204,7 +217,7 @@
           "difference": -10
         },
         {
-          "place": 7,
+          "place": 8,
           "equipe": "SL CHAVAGNES EN PAILLERS 2",
           "club": false,
           "points": 19,
@@ -215,19 +228,6 @@
           "butsPour": 285,
           "butsContre": 295,
           "difference": -10
-        },
-        {
-          "place": 8,
-          "equipe": "LA FERRIERE VHB 2",
-          "club": false,
-          "points": 19,
-          "joues": 9,
-          "gagnes": 7,
-          "nuls": 0,
-          "perdus": 2,
-          "butsPour": 286,
-          "butsContre": 222,
-          "difference": 64
         },
         {
           "place": 9,

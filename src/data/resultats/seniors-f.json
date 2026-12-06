@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-06T03:08:50.793Z",
+  "majLe": "2026-12-06T20:20:38.927Z",
   "poules": [
     {
       "id": "193573",
@@ -146,6 +146,19 @@
         },
         {
           "place": 4,
+          "equipe": "HBAC STE PAZANNE",
+          "club": false,
+          "points": 16,
+          "joues": 7,
+          "gagnes": 4,
+          "nuls": 1,
+          "perdus": 2,
+          "butsPour": 177,
+          "butsContre": 143,
+          "difference": 34
+        },
+        {
+          "place": 5,
           "equipe": "TRIGNAC HB",
           "club": false,
           "points": 13,
@@ -156,19 +169,6 @@
           "butsPour": 150,
           "butsContre": 145,
           "difference": 5
-        },
-        {
-          "place": 5,
-          "equipe": "HBAC STE PAZANNE",
-          "club": false,
-          "points": 13,
-          "joues": 6,
-          "gagnes": 3,
-          "nuls": 1,
-          "perdus": 2,
-          "butsPour": 149,
-          "butsContre": 125,
-          "difference": 24
         },
         {
           "place": 6,
@@ -185,6 +185,19 @@
         },
         {
           "place": 7,
+          "equipe": "ASC LA MONTAGNE",
+          "club": false,
+          "points": 11,
+          "joues": 7,
+          "gagnes": 2,
+          "nuls": 0,
+          "perdus": 5,
+          "butsPour": 152,
+          "butsContre": 173,
+          "difference": -21
+        },
+        {
+          "place": 8,
           "equipe": "AS BRUFFIERE",
           "club": true,
           "points": 10,
@@ -195,19 +208,6 @@
           "butsPour": 116,
           "butsContre": 156,
           "difference": -40
-        },
-        {
-          "place": 8,
-          "equipe": "ASC LA MONTAGNE",
-          "club": false,
-          "points": 10,
-          "joues": 6,
-          "gagnes": 2,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 134,
-          "butsContre": 145,
-          "difference": -11
         },
         {
           "place": 9,
