@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-05T20:19:07.776Z",
+  "majLe": "2026-12-06T12:35:00.444Z",
   "poules": [
     {
       "id": "192865",
@@ -250,6 +250,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "U11F85 C.HAUT BOCAGE*PHB 1",
+          "club": false,
+          "points": 6,
+          "joues": 2,
+          "gagnes": 2,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 79,
+          "butsContre": 21,
+          "difference": 58
+        },
+        {
+          "place": 2,
           "equipe": "LA ROCHE SUR YON VHB",
           "club": false,
           "points": 4,
@@ -260,19 +273,6 @@
           "butsPour": 26,
           "butsContre": 42,
           "difference": -16
-        },
-        {
-          "place": 2,
-          "equipe": "U11F85 C.HAUT BOCAGE*PHB 1",
-          "club": false,
-          "points": 3,
-          "joues": 1,
-          "gagnes": 1,
-          "nuls": 0,
-          "perdus": 0,
-          "butsPour": 35,
-          "butsContre": 11,
-          "difference": 24
         },
         {
           "place": 3,
@@ -289,6 +289,19 @@
         },
         {
           "place": 4,
+          "equipe": "SL CHAVAGNES EN PAILLERS",
+          "club": false,
+          "points": 2,
+          "joues": 2,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 13,
+          "butsContre": 59,
+          "difference": -46
+        },
+        {
+          "place": 5,
           "equipe": "AS BRUFFIERE DEFONTAINE VHB",
           "club": true,
           "points": 1,
@@ -299,19 +312,6 @@
           "butsPour": 7,
           "butsContre": 15,
           "difference": -8
-        },
-        {
-          "place": 5,
-          "equipe": "SL CHAVAGNES EN PAILLERS",
-          "club": false,
-          "points": 1,
-          "joues": 1,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 3,
-          "butsContre": 15,
-          "difference": -12
         }
       ],
       "journeesLues": [
