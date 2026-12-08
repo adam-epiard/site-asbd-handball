@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-06T20:20:38.927Z",
+  "majLe": "2026-12-08T14:53:35.954Z",
   "poules": [
     {
       "id": "193573",
@@ -172,6 +172,19 @@
         },
         {
           "place": 6,
+          "equipe": "AS BRUFFIERE",
+          "club": true,
+          "points": 13,
+          "joues": 7,
+          "gagnes": 3,
+          "nuls": 0,
+          "perdus": 4,
+          "butsPour": 140,
+          "butsContre": 177,
+          "difference": -37
+        },
+        {
+          "place": 7,
           "equipe": "HB CLISSON",
           "club": false,
           "points": 13,
@@ -184,7 +197,7 @@
           "difference": -9
         },
         {
-          "place": 7,
+          "place": 8,
           "equipe": "ASC LA MONTAGNE",
           "club": false,
           "points": 11,
@@ -197,30 +210,17 @@
           "difference": -21
         },
         {
-          "place": 8,
-          "equipe": "AS BRUFFIERE",
-          "club": true,
-          "points": 10,
-          "joues": 6,
-          "gagnes": 2,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 116,
-          "butsContre": 156,
-          "difference": -40
-        },
-        {
           "place": 9,
           "equipe": "CHANTONNAY VHB",
           "club": false,
-          "points": 9,
-          "joues": 6,
+          "points": 10,
+          "joues": 7,
           "gagnes": 1,
           "nuls": 1,
-          "perdus": 4,
-          "butsPour": 122,
-          "butsContre": 145,
-          "difference": -23
+          "perdus": 5,
+          "butsPour": 143,
+          "butsContre": 169,
+          "difference": -26
         },
         {
           "place": 10,
@@ -366,14 +366,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 24,
+            "scoreMT": 13
           },
           "exterieur": {
             "nom": "CHANTONNAY VHB",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 21,
+            "scoreMT": 10
           }
         },
         {
