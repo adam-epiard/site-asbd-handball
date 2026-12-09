@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-05T20:19:07.776Z",
+  "majLe": "2026-12-09T17:19:55.114Z",
   "poules": [
     {
       "id": "192722",
@@ -381,7 +381,7 @@
         {
           "id": "3096840",
           "journee": 4,
-          "date": null,
+          "date": "2027-01-09T17:00:00+01:00",
           "domicile": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
