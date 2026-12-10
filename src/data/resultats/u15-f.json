@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-06T20:20:38.927Z",
+  "majLe": "2026-12-10T18:53:32.736Z",
   "poules": [
     {
       "id": "192825",
@@ -351,6 +351,153 @@
             "club": false,
             "score": 49,
             "scoreMT": 23
+          }
+        }
+      ]
+    },
+    {
+      "id": "202911",
+      "nom": "QUARTS DE FINALES U15F TROPHEE JP BART",
+      "competition": "COUPE DE VENDEE U15F 85 TROPHEE JP BART",
+      "phase": {
+        "nom": "QUARTS DE FINALES COUPE U15 F - TROPHEE JP BART",
+        "classement": true
+      },
+      "source": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/coupe-de-vendee-u15f-85-trophee-jp-bart-33794/",
+      "adresse": "https://www.ffhandball.fr/competitions/saison-2026-2027-22/departemental/coupe-de-vendee-u15f-85-trophee-jp-bart-33794/poule-202911/",
+      "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+      "journees": [
+        {
+          "numero": 1,
+          "debut": "2027-01-16",
+          "fin": "2027-01-16"
+        }
+      ],
+      "classement": [
+        {
+          "place": 1,
+          "equipe": "LA ROCHE SUR YON VHB 1",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 2,
+          "equipe": "SL CHAVAGNES EN PAILLERS",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 3,
+          "equipe": "HBC BENET",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 4,
+          "equipe": "CHALLANS NOV HB 1",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 5,
+          "equipe": "MONTAIGU VHB",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 6,
+          "equipe": "SL VICOMTAIS",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 7,
+          "equipe": "SLAM VHB",
+          "club": false,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        },
+        {
+          "place": 8,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 0,
+          "joues": 0,
+          "gagnes": 0,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 0,
+          "butsContre": 0,
+          "difference": 0
+        }
+      ],
+      "journeesLues": [
+        1
+      ],
+      "rencontres": [
+        {
+          "id": "3244640",
+          "journee": 1,
+          "date": "2027-01-16T15:00:00+01:00",
+          "domicile": {
+            "nom": "SL VICOMTAIS",
+            "club": false,
+            "score": null,
+            "scoreMT": null
+          },
+          "exterieur": {
+            "nom": "AS BRUFFIERE DEFONTAINE VHB",
+            "club": true,
+            "score": null,
+            "scoreMT": null
           }
         }
       ]
