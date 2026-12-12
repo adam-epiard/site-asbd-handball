@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-10T18:53:32.736Z",
+  "majLe": "2026-12-12T18:54:34.333Z",
   "poules": [
     {
       "id": "192722",
@@ -250,6 +250,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "U12M85* E.FONTENAY*FOUSSAIS 1",
+          "club": false,
+          "points": 6,
+          "joues": 2,
+          "gagnes": 2,
+          "nuls": 0,
+          "perdus": 0,
+          "butsPour": 53,
+          "butsContre": 16,
+          "difference": 37
+        },
+        {
+          "place": 2,
           "equipe": "CLUB DE HAND D'AIZENAY",
           "club": false,
           "points": 4,
@@ -262,7 +275,20 @@
           "difference": -9
         },
         {
-          "place": 2,
+          "place": 3,
+          "equipe": "SABLES EC-OLONNE HANDBALL",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 38,
+          "butsContre": 54,
+          "difference": -16
+        },
+        {
+          "place": 4,
           "equipe": "U12M85 E.VICOMTAIS*ST FLORENT",
           "club": false,
           "points": 4,
@@ -272,32 +298,6 @@
           "perdus": 1,
           "butsPour": 47,
           "butsContre": 37,
-          "difference": 10
-        },
-        {
-          "place": 3,
-          "equipe": "U12M85* E.FONTENAY*FOUSSAIS 1",
-          "club": false,
-          "points": 3,
-          "joues": 1,
-          "gagnes": 1,
-          "nuls": 0,
-          "perdus": 0,
-          "butsPour": 17,
-          "butsContre": 6,
-          "difference": 11
-        },
-        {
-          "place": 4,
-          "equipe": "SABLES EC-OLONNE HANDBALL",
-          "club": false,
-          "points": 3,
-          "joues": 1,
-          "gagnes": 1,
-          "nuls": 0,
-          "perdus": 0,
-          "butsPour": 28,
-          "butsContre": 18,
           "difference": 10
         },
         {
