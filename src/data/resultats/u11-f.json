@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T04:17:02.761Z",
+  "majLe": "2026-12-13T18:25:09.570Z",
   "poules": [
     {
       "id": "192865",
@@ -276,19 +276,32 @@
         },
         {
           "place": 3,
-          "equipe": "HBC FONTENAISIEN",
-          "club": false,
-          "points": 3,
-          "joues": 1,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 4,
+          "joues": 2,
           "gagnes": 1,
           "nuls": 0,
-          "perdus": 0,
-          "butsPour": 15,
-          "butsContre": 3,
-          "difference": 12
+          "perdus": 1,
+          "butsPour": 20,
+          "butsContre": 27,
+          "difference": -7
         },
         {
           "place": 4,
+          "equipe": "HBC FONTENAISIEN",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 27,
+          "butsContre": 16,
+          "difference": 11
+        },
+        {
+          "place": 5,
           "equipe": "SL CHAVAGNES EN PAILLERS",
           "club": false,
           "points": 3,
@@ -299,19 +312,6 @@
           "butsPour": 23,
           "butsContre": 74,
           "difference": -51
-        },
-        {
-          "place": 5,
-          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
-          "club": true,
-          "points": 1,
-          "joues": 1,
-          "gagnes": 0,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 7,
-          "butsContre": 15,
-          "difference": -8
         }
       ],
       "journeesLues": [
@@ -351,14 +351,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 13,
+            "scoreMT": 4
           },
           "exterieur": {
             "nom": "HBC FONTENAISIEN",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 12,
+            "scoreMT": 5
           }
         },
         {

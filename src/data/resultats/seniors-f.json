@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T04:17:02.761Z",
+  "majLe": "2026-12-13T18:25:09.570Z",
   "poules": [
     {
       "id": "193573",
@@ -107,6 +107,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "ATLANTIQUE REZE",
+          "club": false,
+          "points": 22,
+          "joues": 8,
+          "gagnes": 7,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 199,
+          "butsContre": 152,
+          "difference": 47
+        },
+        {
+          "place": 2,
           "equipe": "HT BOCAGE*PHB",
           "club": false,
           "points": 20,
@@ -117,19 +130,6 @@
           "butsPour": 191,
           "butsContre": 158,
           "difference": 33
-        },
-        {
-          "place": 2,
-          "equipe": "ATLANTIQUE REZE",
-          "club": false,
-          "points": 19,
-          "joues": 7,
-          "gagnes": 6,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 171,
-          "butsContre": 134,
-          "difference": 37
         },
         {
           "place": 3,
@@ -174,30 +174,17 @@
           "place": 6,
           "equipe": "AS BRUFFIERE",
           "club": true,
-          "points": 13,
-          "joues": 7,
+          "points": 14,
+          "joues": 8,
           "gagnes": 3,
           "nuls": 0,
-          "perdus": 4,
-          "butsPour": 140,
-          "butsContre": 177,
-          "difference": -37
+          "perdus": 5,
+          "butsPour": 158,
+          "butsContre": 205,
+          "difference": -47
         },
         {
           "place": 7,
-          "equipe": "CHANTONNAY VHB",
-          "club": false,
-          "points": 13,
-          "joues": 8,
-          "gagnes": 2,
-          "nuls": 1,
-          "perdus": 5,
-          "butsPour": 171,
-          "butsContre": 187,
-          "difference": -16
-        },
-        {
-          "place": 8,
           "equipe": "HB CLISSON",
           "club": false,
           "points": 13,
@@ -208,6 +195,19 @@
           "butsPour": 140,
           "butsContre": 149,
           "difference": -9
+        },
+        {
+          "place": 8,
+          "equipe": "CHANTONNAY VHB",
+          "club": false,
+          "points": 13,
+          "joues": 8,
+          "gagnes": 2,
+          "nuls": 1,
+          "perdus": 5,
+          "butsPour": 171,
+          "butsContre": 187,
+          "difference": -16
         },
         {
           "place": 9,
@@ -383,14 +383,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 18,
+            "scoreMT": 7
           },
           "exterieur": {
             "nom": "ATLANTIQUE REZE",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 28,
+            "scoreMT": 16
           }
         },
         {

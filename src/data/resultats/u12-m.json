@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-12T18:54:34.333Z",
+  "majLe": "2026-12-13T18:25:09.570Z",
   "poules": [
     {
       "id": "192722",
@@ -250,6 +250,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "CLUB DE HAND D'AIZENAY",
+          "club": false,
+          "points": 7,
+          "joues": 3,
+          "gagnes": 2,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 55,
+          "butsContre": 56,
+          "difference": -1
+        },
+        {
+          "place": 2,
           "equipe": "U12M85* E.FONTENAY*FOUSSAIS 1",
           "club": false,
           "points": 6,
@@ -262,33 +275,7 @@
           "difference": 37
         },
         {
-          "place": 2,
-          "equipe": "CLUB DE HAND D'AIZENAY",
-          "club": false,
-          "points": 4,
-          "joues": 2,
-          "gagnes": 1,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 36,
-          "butsContre": 45,
-          "difference": -9
-        },
-        {
           "place": 3,
-          "equipe": "SABLES EC-OLONNE HANDBALL",
-          "club": false,
-          "points": 4,
-          "joues": 2,
-          "gagnes": 1,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 38,
-          "butsContre": 54,
-          "difference": -16
-        },
-        {
-          "place": 4,
           "equipe": "U12M85 E.VICOMTAIS*ST FLORENT",
           "club": false,
           "points": 4,
@@ -301,17 +288,30 @@
           "difference": 10
         },
         {
+          "place": 4,
+          "equipe": "SABLES EC-OLONNE HANDBALL",
+          "club": false,
+          "points": 4,
+          "joues": 2,
+          "gagnes": 1,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 38,
+          "butsContre": 54,
+          "difference": -16
+        },
+        {
           "place": 5,
           "equipe": "AS BRUFFIERE DEFONTAINE VHB",
           "club": true,
-          "points": 2,
-          "joues": 2,
+          "points": 3,
+          "joues": 3,
           "gagnes": 0,
           "nuls": 0,
-          "perdus": 2,
-          "butsPour": 25,
-          "butsContre": 47,
-          "difference": -22
+          "perdus": 3,
+          "butsPour": 36,
+          "butsContre": 66,
+          "difference": -30
         }
       ],
       "journeesLues": [
@@ -368,14 +368,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 11,
+            "scoreMT": 5
           },
           "exterieur": {
             "nom": "CLUB DE HAND D'AIZENAY",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 19,
+            "scoreMT": 5
           }
         },
         {
