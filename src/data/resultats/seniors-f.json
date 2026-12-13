@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-08T14:53:35.954Z",
+  "majLe": "2026-12-13T04:17:02.761Z",
   "poules": [
     {
       "id": "193573",
@@ -107,6 +107,19 @@
       "classement": [
         {
           "place": 1,
+          "equipe": "HT BOCAGE*PHB",
+          "club": false,
+          "points": 20,
+          "joues": 8,
+          "gagnes": 6,
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 191,
+          "butsContre": 158,
+          "difference": 33
+        },
+        {
+          "place": 2,
           "equipe": "ATLANTIQUE REZE",
           "club": false,
           "points": 19,
@@ -119,20 +132,20 @@
           "difference": 37
         },
         {
-          "place": 2,
-          "equipe": "HT BOCAGE*PHB",
+          "place": 3,
+          "equipe": "HBAC STE PAZANNE",
           "club": false,
           "points": 17,
-          "joues": 7,
-          "gagnes": 5,
-          "nuls": 0,
-          "perdus": 2,
-          "butsPour": 165,
-          "butsContre": 140,
-          "difference": 25
+          "joues": 8,
+          "gagnes": 4,
+          "nuls": 1,
+          "perdus": 3,
+          "butsPour": 195,
+          "butsContre": 171,
+          "difference": 24
         },
         {
-          "place": 3,
+          "place": 4,
           "equipe": "HBC DU LAC",
           "club": false,
           "points": 16,
@@ -145,30 +158,17 @@
           "difference": 41
         },
         {
-          "place": 4,
-          "equipe": "HBAC STE PAZANNE",
-          "club": false,
-          "points": 16,
-          "joues": 7,
-          "gagnes": 4,
-          "nuls": 1,
-          "perdus": 2,
-          "butsPour": 177,
-          "butsContre": 143,
-          "difference": 34
-        },
-        {
           "place": 5,
           "equipe": "TRIGNAC HB",
           "club": false,
-          "points": 13,
-          "joues": 7,
-          "gagnes": 3,
+          "points": 16,
+          "joues": 8,
+          "gagnes": 4,
           "nuls": 0,
           "perdus": 4,
-          "butsPour": 150,
-          "butsContre": 145,
-          "difference": 5
+          "butsPour": 177,
+          "butsContre": 164,
+          "difference": 13
         },
         {
           "place": 6,
@@ -185,6 +185,19 @@
         },
         {
           "place": 7,
+          "equipe": "CHANTONNAY VHB",
+          "club": false,
+          "points": 13,
+          "joues": 8,
+          "gagnes": 2,
+          "nuls": 1,
+          "perdus": 5,
+          "butsPour": 171,
+          "butsContre": 187,
+          "difference": -16
+        },
+        {
+          "place": 8,
           "equipe": "HB CLISSON",
           "club": false,
           "points": 13,
@@ -197,43 +210,30 @@
           "difference": -9
         },
         {
-          "place": 8,
+          "place": 9,
           "equipe": "ASC LA MONTAGNE",
           "club": false,
-          "points": 11,
-          "joues": 7,
+          "points": 12,
+          "joues": 8,
           "gagnes": 2,
           "nuls": 0,
-          "perdus": 5,
-          "butsPour": 152,
-          "butsContre": 173,
-          "difference": -21
-        },
-        {
-          "place": 9,
-          "equipe": "CHANTONNAY VHB",
-          "club": false,
-          "points": 10,
-          "joues": 7,
-          "gagnes": 1,
-          "nuls": 1,
-          "perdus": 5,
-          "butsPour": 143,
-          "butsContre": 169,
-          "difference": -26
+          "perdus": 6,
+          "butsPour": 171,
+          "butsContre": 200,
+          "difference": -29
         },
         {
           "place": 10,
           "equipe": "FERRIERE*VICOMTAIS",
           "club": false,
-          "points": 9,
-          "joues": 7,
+          "points": 10,
+          "joues": 8,
           "gagnes": 1,
           "nuls": 0,
-          "perdus": 6,
-          "butsPour": 127,
-          "butsContre": 176,
-          "difference": -49
+          "perdus": 7,
+          "butsPour": 145,
+          "butsContre": 202,
+          "difference": -57
         }
       ],
       "journeesLues": [

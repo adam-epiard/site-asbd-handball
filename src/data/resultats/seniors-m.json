@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-09T17:19:55.114Z",
+  "majLe": "2026-12-13T04:17:02.761Z",
   "poules": [
     {
       "id": "191755",
@@ -129,17 +129,30 @@
           "place": 1,
           "equipe": "LE CH DES ACHARDS 1",
           "club": false,
-          "points": 23,
-          "joues": 10,
-          "gagnes": 8,
+          "points": 26,
+          "joues": 11,
+          "gagnes": 9,
           "nuls": 1,
           "perdus": 1,
-          "butsPour": 369,
-          "butsContre": 302,
-          "difference": 67
+          "butsPour": 404,
+          "butsContre": 334,
+          "difference": 70
         },
         {
           "place": 2,
+          "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
+          "club": false,
+          "points": 23,
+          "joues": 11,
+          "gagnes": 6,
+          "nuls": 0,
+          "perdus": 5,
+          "butsPour": 324,
+          "butsContre": 316,
+          "difference": 8
+        },
+        {
+          "place": 3,
           "equipe": "AS BRUFFIERE DEFONTAINE VHB",
           "club": true,
           "points": 23,
@@ -152,7 +165,7 @@
           "difference": 28
         },
         {
-          "place": 3,
+          "place": 4,
           "equipe": "LA FERRIERE VHB 2",
           "club": false,
           "points": 22,
@@ -165,59 +178,72 @@
           "difference": 66
         },
         {
-          "place": 4,
-          "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
-          "club": false,
-          "points": 22,
-          "joues": 10,
-          "gagnes": 6,
-          "nuls": 0,
-          "perdus": 4,
-          "butsPour": 292,
-          "butsContre": 281,
-          "difference": 11
-        },
-        {
           "place": 5,
           "equipe": "CH D'AIZENAY 1",
           "club": false,
-          "points": 21,
-          "joues": 10,
+          "points": 22,
+          "joues": 11,
           "gagnes": 5,
           "nuls": 1,
-          "perdus": 4,
-          "butsPour": 285,
-          "butsContre": 291,
-          "difference": -6
+          "perdus": 5,
+          "butsPour": 308,
+          "butsContre": 317,
+          "difference": -9
         },
         {
           "place": 6,
           "equipe": "POUZAUGES VHB 3",
           "club": false,
-          "points": 20,
-          "joues": 10,
+          "points": 21,
+          "joues": 11,
           "gagnes": 5,
           "nuls": 0,
-          "perdus": 5,
-          "butsPour": 329,
-          "butsContre": 308,
-          "difference": 21
+          "perdus": 6,
+          "butsPour": 355,
+          "butsContre": 335,
+          "difference": 20
         },
         {
           "place": 7,
           "equipe": "SABLES ETUDIANT CLUB-OLONNE HB 1",
           "club": false,
-          "points": 20,
-          "joues": 10,
+          "points": 21,
+          "joues": 11,
           "gagnes": 5,
           "nuls": 0,
-          "perdus": 5,
-          "butsPour": 269,
-          "butsContre": 279,
-          "difference": -10
+          "perdus": 6,
+          "butsPour": 297,
+          "butsContre": 309,
+          "difference": -12
         },
         {
           "place": 8,
+          "equipe": "SL AUBIGNY MOUTIERS VHB 3",
+          "club": false,
+          "points": 20,
+          "joues": 11,
+          "gagnes": 4,
+          "nuls": 1,
+          "perdus": 6,
+          "butsPour": 326,
+          "butsContre": 341,
+          "difference": -15
+        },
+        {
+          "place": 9,
+          "equipe": "HBC BENET 1",
+          "club": false,
+          "points": 19,
+          "joues": 11,
+          "gagnes": 4,
+          "nuls": 0,
+          "perdus": 7,
+          "butsPour": 287,
+          "butsContre": 305,
+          "difference": -18
+        },
+        {
+          "place": 10,
           "equipe": "SL CHAVAGNES EN PAILLERS 2",
           "club": false,
           "points": 19,
@@ -230,20 +256,20 @@
           "difference": -10
         },
         {
-          "place": 9,
-          "equipe": "SL AUBIGNY MOUTIERS VHB 3",
+          "place": 11,
+          "equipe": "HBC LUCONNAIS 1",
           "club": false,
-          "points": 17,
-          "joues": 10,
-          "gagnes": 3,
+          "points": 16,
+          "joues": 11,
+          "gagnes": 2,
           "nuls": 1,
-          "perdus": 6,
-          "butsPour": 300,
-          "butsContre": 318,
-          "difference": -18
+          "perdus": 8,
+          "butsPour": 282,
+          "butsContre": 392,
+          "difference": -110
         },
         {
-          "place": 10,
+          "place": 12,
           "equipe": "MONTAIGU VHB 1",
           "club": false,
           "points": 16,
@@ -254,32 +280,6 @@
           "butsPour": 282,
           "butsContre": 300,
           "difference": -18
-        },
-        {
-          "place": 11,
-          "equipe": "HBC BENET 1",
-          "club": false,
-          "points": 16,
-          "joues": 10,
-          "gagnes": 3,
-          "nuls": 0,
-          "perdus": 7,
-          "butsPour": 260,
-          "butsContre": 279,
-          "difference": -19
-        },
-        {
-          "place": 12,
-          "equipe": "HBC LUCONNAIS 1",
-          "club": false,
-          "points": 13,
-          "joues": 10,
-          "gagnes": 1,
-          "nuls": 1,
-          "perdus": 8,
-          "butsPour": 252,
-          "butsContre": 364,
-          "difference": -112
         }
       ],
       "journeesLues": [
