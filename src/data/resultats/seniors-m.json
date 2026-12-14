@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T04:17:02.761Z",
+  "majLe": "2026-12-14T03:42:24.514Z",
   "poules": [
     {
       "id": "191755",
@@ -140,6 +140,32 @@
         },
         {
           "place": 2,
+          "equipe": "LA FERRIERE VHB 2",
+          "club": false,
+          "points": 25,
+          "joues": 11,
+          "gagnes": 9,
+          "nuls": 0,
+          "perdus": 2,
+          "butsPour": 356,
+          "butsContre": 282,
+          "difference": 74
+        },
+        {
+          "place": 3,
+          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
+          "club": true,
+          "points": 24,
+          "joues": 11,
+          "gagnes": 6,
+          "nuls": 1,
+          "perdus": 4,
+          "butsPour": 325,
+          "butsContre": 305,
+          "difference": 20
+        },
+        {
+          "place": 4,
           "equipe": "D1M 85 C.LES HERBIERS* SEVRE 1",
           "club": false,
           "points": 23,
@@ -152,33 +178,20 @@
           "difference": 8
         },
         {
-          "place": 3,
-          "equipe": "AS BRUFFIERE DEFONTAINE VHB",
-          "club": true,
-          "points": 23,
-          "joues": 10,
-          "gagnes": 6,
-          "nuls": 1,
-          "perdus": 3,
-          "butsPour": 299,
-          "butsContre": 271,
-          "difference": 28
-        },
-        {
-          "place": 4,
-          "equipe": "LA FERRIERE VHB 2",
+          "place": 5,
+          "equipe": "SL CHAVAGNES EN PAILLERS 2",
           "club": false,
           "points": 22,
-          "joues": 10,
-          "gagnes": 8,
-          "nuls": 0,
-          "perdus": 2,
-          "butsPour": 322,
-          "butsContre": 256,
-          "difference": 66
+          "joues": 11,
+          "gagnes": 5,
+          "nuls": 1,
+          "perdus": 5,
+          "butsPour": 316,
+          "butsContre": 325,
+          "difference": -9
         },
         {
-          "place": 5,
+          "place": 6,
           "equipe": "CH D'AIZENAY 1",
           "club": false,
           "points": 22,
@@ -191,7 +204,7 @@
           "difference": -9
         },
         {
-          "place": 6,
+          "place": 7,
           "equipe": "POUZAUGES VHB 3",
           "club": false,
           "points": 21,
@@ -204,7 +217,7 @@
           "difference": 20
         },
         {
-          "place": 7,
+          "place": 8,
           "equipe": "SABLES ETUDIANT CLUB-OLONNE HB 1",
           "club": false,
           "points": 21,
@@ -217,7 +230,7 @@
           "difference": -12
         },
         {
-          "place": 8,
+          "place": 9,
           "equipe": "SL AUBIGNY MOUTIERS VHB 3",
           "club": false,
           "points": 20,
@@ -230,7 +243,7 @@
           "difference": -15
         },
         {
-          "place": 9,
+          "place": 10,
           "equipe": "HBC BENET 1",
           "club": false,
           "points": 19,
@@ -243,20 +256,20 @@
           "difference": -18
         },
         {
-          "place": 10,
-          "equipe": "SL CHAVAGNES EN PAILLERS 2",
+          "place": 11,
+          "equipe": "MONTAIGU VHB 1",
           "club": false,
-          "points": 19,
-          "joues": 10,
-          "gagnes": 4,
-          "nuls": 1,
-          "perdus": 5,
-          "butsPour": 285,
-          "butsContre": 295,
-          "difference": -10
+          "points": 17,
+          "joues": 11,
+          "gagnes": 2,
+          "nuls": 2,
+          "perdus": 7,
+          "butsPour": 312,
+          "butsContre": 331,
+          "difference": -19
         },
         {
-          "place": 11,
+          "place": 12,
           "equipe": "HBC LUCONNAIS 1",
           "club": false,
           "points": 16,
@@ -267,19 +280,6 @@
           "butsPour": 282,
           "butsContre": 392,
           "difference": -110
-        },
-        {
-          "place": 12,
-          "equipe": "MONTAIGU VHB 1",
-          "club": false,
-          "points": 16,
-          "joues": 10,
-          "gagnes": 2,
-          "nuls": 2,
-          "perdus": 6,
-          "butsPour": 282,
-          "butsContre": 300,
-          "difference": -18
         }
       ],
       "journeesLues": [
@@ -484,14 +484,14 @@
           "domicile": {
             "nom": "AS BRUFFIERE DEFONTAINE VHB",
             "club": true,
-            "score": null,
-            "scoreMT": null
+            "score": 26,
+            "scoreMT": 12
           },
           "exterieur": {
             "nom": "LA FERRIERE VHB 2",
             "club": false,
-            "score": null,
-            "scoreMT": null
+            "score": 34,
+            "scoreMT": 16
           }
         },
         {

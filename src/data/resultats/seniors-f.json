@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T18:25:09.570Z",
+  "majLe": "2026-12-14T03:42:24.514Z",
   "poules": [
     {
       "id": "193573",
@@ -133,6 +133,19 @@
         },
         {
           "place": 3,
+          "equipe": "HBC DU LAC",
+          "club": false,
+          "points": 19,
+          "joues": 8,
+          "gagnes": 7,
+          "nuls": 0,
+          "perdus": 1,
+          "butsPour": 221,
+          "butsContre": 170,
+          "difference": 51
+        },
+        {
+          "place": 4,
           "equipe": "HBAC STE PAZANNE",
           "club": false,
           "points": 17,
@@ -143,19 +156,6 @@
           "butsPour": 195,
           "butsContre": 171,
           "difference": 24
-        },
-        {
-          "place": 4,
-          "equipe": "HBC DU LAC",
-          "club": false,
-          "points": 16,
-          "joues": 7,
-          "gagnes": 6,
-          "nuls": 0,
-          "perdus": 1,
-          "butsPour": 189,
-          "butsContre": 148,
-          "difference": 41
         },
         {
           "place": 5,
@@ -172,6 +172,19 @@
         },
         {
           "place": 6,
+          "equipe": "HB CLISSON",
+          "club": false,
+          "points": 14,
+          "joues": 8,
+          "gagnes": 2,
+          "nuls": 2,
+          "perdus": 4,
+          "butsPour": 162,
+          "butsContre": 181,
+          "difference": -19
+        },
+        {
+          "place": 7,
           "equipe": "AS BRUFFIERE",
           "club": true,
           "points": 14,
@@ -182,19 +195,6 @@
           "butsPour": 158,
           "butsContre": 205,
           "difference": -47
-        },
-        {
-          "place": 7,
-          "equipe": "HB CLISSON",
-          "club": false,
-          "points": 13,
-          "joues": 7,
-          "gagnes": 2,
-          "nuls": 2,
-          "perdus": 3,
-          "butsPour": 140,
-          "butsContre": 149,
-          "difference": -9
         },
         {
           "place": 8,
