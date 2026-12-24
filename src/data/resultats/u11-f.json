@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T18:25:09.570Z",
+  "majLe": "2026-12-24T10:54:25.577Z",
   "poules": [
     {
       "id": "192865",
@@ -381,7 +381,7 @@
         {
           "id": "3097686",
           "journee": 5,
-          "date": null,
+          "date": "2027-01-23T10:00:00+01:00",
           "domicile": {
             "nom": "U11F85 C.HAUT BOCAGE*PHB 1",
             "club": false,
