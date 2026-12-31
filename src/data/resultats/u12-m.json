@@ -1,5 +1,5 @@
 {
-  "majLe": "2026-12-13T18:25:09.570Z",
+  "majLe": "2026-12-31T11:32:24.986Z",
   "poules": [
     {
       "id": "192722",
@@ -398,7 +398,7 @@
         {
           "id": "3096844",
           "journee": 6,
-          "date": null,
+          "date": "2027-01-30T13:30:00+01:00",
           "domicile": {
             "nom": "U12M85 E.VICOMTAIS*ST FLORENT",
             "club": false,
